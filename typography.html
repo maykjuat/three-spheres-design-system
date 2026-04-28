@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Typography · Three Spheres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/tokens.css?v=3" />
+<style>
+  .face {
+    border-top: 1px solid var(--hairline);
+    padding: var(--s-10) 0;
+  }
+  .face:first-child { border-top: 0; padding-top: 0; }
+  .face__head {
+    display: grid; grid-template-columns: 220px 1fr; gap: var(--s-8);
+    margin-bottom: var(--s-6);
+  }
+  @media (max-width: 820px){ .face__head { grid-template-columns: 1fr; } }
+  .face__role {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-red);
+  }
+  .face__name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 56px;
+    line-height: 1; letter-spacing: -0.025em;
+    margin: var(--s-1) 0 0;
+  }
+  .face__meta {
+    color: var(--fg-muted);
+    max-width: 56ch;
+    margin: var(--s-2) 0 0;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .face__bigsample {
+    padding: var(--s-12) 0 var(--s-8);
+    color: var(--fg);
+  }
+  .face__weights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: var(--hairline);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    overflow: hidden;
+  }
+  .face__weight {
+    background: var(--bg);
+    padding: var(--s-5);
+  }
+  .face__weight .specs__k { margin-bottom: 6px; }
+  .face__weight .glyph { font-size: 26px; line-height: 1; }
+
+  .scale-row {
+    display: grid;
+    grid-template-columns: 110px 110px 1fr;
+    gap: var(--s-6);
+    align-items: baseline;
+    padding: var(--s-5) 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .scale-row:first-child { border-top: 0; }
+  .scale-row .name {
+    font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .scale-row .px {
+    font-family: var(--font-mono); font-size: 11px; color: var(--fg-faint); letter-spacing: 0.04em;
+  }
+  .scale-row .sample {
+    color: var(--fg);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pairing {
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    padding: var(--s-12);
+    background: var(--bg-sunken);
+    position: relative;
+  }
+  .pairing__eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.12em;
+    color: var(--c-red);
+    text-transform: uppercase;
+    margin-bottom: var(--s-4);
+  }
+  .pairing__h {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(40px, 5.5vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin: 0 0 var(--s-3);
+    max-width: 18ch;
+  }
+  .pairing__band { width: 80px; height: 3px; background: var(--c-red); margin-bottom: var(--s-6); }
+  .pairing__p {
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--fg);
+    max-width: 56ch;
+    margin: 0;
+  }
+  .pairing__meta {
+    margin-top: var(--s-8);
+    display: flex; gap: var(--s-6); flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--fg-faint);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .role-table {
+    border: 1px solid var(--hairline); border-radius: var(--r-md); overflow: hidden;
+  }
+  .role-row {
+    display: grid; grid-template-columns: 200px 1fr 200px;
+    border-top: 1px solid var(--hairline);
+    padding: var(--s-5) var(--s-6);
+    align-items: center;
+    gap: var(--s-4);
+  }
+  .role-row:first-child { border-top: 0; }
+  .role-row__name { font-family: var(--font-display); font-weight: 700; font-size: 16px; }
+  .role-row__use { color: var(--fg-muted); font-size: 14px; }
+  .role-row__tok { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); text-align: right; letter-spacing: 0.06em; }
+
+  .wm-system {
+    background: var(--bg-sunken); border-radius: var(--r-md); padding: var(--s-12);
+    display: flex; flex-direction: column; align-items: center; gap: var(--s-6);
+    position: relative;
+  }
+  .wm-system .label {
+    position: absolute; top: 14px; left: 16px;
+    font-family: var(--font-display); font-weight: 500; font-size: 10.5px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-faint);
+  }
+  .wm-system .wordmark { font-size: clamp(56px, 9vw, 110px); }
+  .wm-system .annot {
+    font-family: var(--font-mono); font-size: 11px; color: var(--c-red);
+    letter-spacing: 0.06em; display: flex; gap: var(--s-12); justify-content: center;
+  }
+  .wm-system .annot span { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .wm-system .annot span::before { content: ""; width: 1px; height: 12px; background: var(--c-red); }
+</style>
+</head>
+<body>
+<div class="app">
+  <div data-include="sidebar"></div>
+  <main class="main">
+    <header class="page-head">
+      <div class="page-head__crumbs"><span>Foundations</span> / Typography</div>
+      <h1 class="page-head__title">Typography</h1>
+      <div class="red-band"></div>
+      <p class="page-head__lede">A two-weight display face. A clean workhorse. A measured mono. Type that says <em>technical</em>, <em>experienced</em>, and <em>calm</em>.</p>
+    </header>
+
+    <section class="section">
+      <div class="section__label"><span class="num">01</span><span>Pairing</span></div>
+      <div class="section__body">
+        <div class="pairing">
+          <div class="pairing__eyebrow">Three Spheres · Sample</div>
+          <h2 class="pairing__h">Making brand stories matter.</h2>
+          <div class="pairing__band"></div>
+          <p class="pairing__p">A video production agency for corporate communicators. Three integrated pillars — Video Editing, Production Shoots, Concept Development. Modular services that scale to campaign needs, timelines, and budgets.</p>
+          <div class="pairing__meta">
+            <span>Museo / Outfit · Display</span>
+            <span>DM Sans · Body</span>
+            <span>JetBrains Mono · Spec</span>
+          </div>
+        </div>
+
+        <div class="note"><strong>Why these three.</strong> Museo — the licensed brand display face — is a geometric humanist with the two-weight light/bold contrast that powers the wordmark. When Museo is unavailable (Google Slides, Canva, web embeds), <strong>Outfit</strong> is the designated fallback: a Google Font with matching geometric character and the same weight range. DM Sans handles long-form reading. JetBrains Mono carries timecodes and spec.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">02</span><span>Wordmark anatomy</span></div>
+      <div class="section__body">
+        <p class="prose">The wordmark is the typographic signature of the brand — a single locked construction set in two weights of the display face. <strong>"three" is light. "spheres" is bold.</strong> This shift creates the visual rhythm that defines the mark.</p>
+        <div class="wm-system">
+          <span class="label">Wordmark · Two-weight construction</span>
+          <span class="wordmark"><span class="three">three</span><span class="spheres">spheres</span></span>
+          <div class="annot">
+            <span>WEIGHT 300 · LIGHT</span>
+            <span>WEIGHT 700 · BOLD</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">03</span><span>Faces</span></div>
+      <div class="section__body">
+
+        <div class="face">
+          <div class="face__head">
+            <div>
+              <div class="face__role">Display · Headlines</div>
+              <h3 class="face__name">Museo</h3>
+              <p class="face__meta"><strong>The voice of the brand.</strong> A geometric slab-influenced humanist with five weights from 100 Hairline to 900 Black. Used for the wordmark, all headlines, eyebrows, and any moment that should feel set rather than typed. The licensed brand display face. <strong>Google Fonts fallback: Outfit</strong> — used wherever Museo cannot be embedded (Google Slides, Canva, web).</p>
+            </div>
+            <div class="face__bigsample" style="font-family: var(--font-display); font-weight: 900; font-size: clamp(72px, 11vw, 156px); line-height: 0.92; letter-spacing: -0.04em;">
+              threespheres
+            </div>
+          </div>
+          <div class="face__weights">
+            <div class="face__weight">
+              <div class="specs__k">Hairline · 100</div>
+              <div class="glyph" style="font-family: var(--font-display); font-weight: 100;">Aa &amp; 0</div>
+            </div>
+            <div class="face__weight">
+              <div class="specs__k">Light · 300</div>
+              <div class="glyph" style="font-family: var(--font-display); font-weight: 300;">Aa &amp; 0</div>
+            </div>
+            <div class="face__weight">
+              <div class="specs__k">Medium · 500</div>
+              <div class="glyph" style="font-family: var(--font-display); font-weight: 500;">Aa &amp; 0</div>
+            </div>
+            <div class="face__weight">
+              <div class="specs__k">Bold · 700</div>
+              <div class="glyph" style="font-family: var(--font-display); font-weight: 700;">Aa &amp; 0</div>
+            </div>
+            <div class="face__weight">
+              <div class="specs__k">Black · 900</div>
+              <div class="glyph" style="font-family: var(--font-display); font-weight: 900;">Aa &amp; 0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="face">
+          <div class="face__head">
+            <div>
+              <div class="face__role">Display Fallback · Google Fonts</div>
+              <h3 class="face__name" style="font-family: 'Outfit', sans-serif; font-weight: 900;">Outfit</h3>
+              <p class="face__meta"><strong>The accessible alternative.</strong> A geometric sans-serif available on Google Fonts, used wherever Museo cannot be embedded — Google Slides, Canva, web exports, and shared documents. Outfit shares Museo's clean geometric structure and full weight range (100–900), making it a faithful stand-in. It is <em>never</em> used alongside Museo; it replaces it entirely when the licensed font is absent.</p>
+            </div>
+            <div class="face__bigsample" style="font-family: 'Outfit', sans-serif; font-weight: 900; font-size: clamp(72px, 11vw, 156px); line-height: 0.92; letter-spacing: -0.04em;">
+              threespheres
+            </div>
+          </div>
+          <div class="face__weights">
+            <div class="face__weight">
+              <div class="specs__k">Hairline · 100</div>
+              <div class="glyph" style="font-family: 'Outfit', sans-serif; font-weight: 100;">Aa &amp; 0</div>
+            </div>
+            <div class="face__weight">
+              <div class="specs__k">Light · 300</div>
+              <div class="glyph" style="font-family: 'Outfit', sans-serif; font-weight: 300;">Aa &amp; 0</div>
+            </div>
+            <div class="face__weight">
+              <div class="specs__k">Medium · 500</div>
+              <div class="glyph" style="font-family: 'Outfit', sans-serif; font-weight: 500;">Aa &amp; 0</div>
+            </div>
+            <div class="face__weight">
+              <div class="specs__k">Bold · 700</div>
+              <div class="glyph" style="font-family: 'Outfit', sans-serif; font-weight: 700;">Aa &amp; 0</div>
+            </div>
+            <div class="face__weight">
+              <div class="specs__k">Black · 900</div>
+              <div class="glyph" style="font-family: 'Outfit', sans-serif; font-weight: 900;">Aa &amp; 0</div>
+            </div>
+          </div>
+          <div class="note" style="margin-top: var(--s-6);">
+            <strong>When to use Outfit.</strong> Google Slides decks, Canva templates, web pages where Museo cannot be licensed, and any shared file that travels outside the studio environment. Set via <code style="font-family: var(--font-mono); font-size: 12px;">font-family: 'Outfit', sans-serif</code> — already included in the <code style="font-family: var(--font-mono); font-size: 12px;">--font-display</code> token as the first fallback.
+          </div>
+        </div>
+
+        <div class="face">
+          <div class="face__head">
+            <div>
+              <div class="face__role">Body · Long-form</div>
+              <h3 class="face__name" style="font-family: var(--font-body); font-weight: 700; letter-spacing: -0.018em;">DM Sans</h3>
+              <p class="face__meta"><strong>The workhorse.</strong> For body copy, paragraphs, captions, navigation, UI labels. Clean geometric forms with humanist warmth — comfortable down to 13px and dignified up to 24px. Optical-sized so display weights tighten correctly.</p>
+            </div>
+            <div class="face__bigsample" style="font-family: var(--font-body); font-weight: 500; font-size: clamp(56px, 8vw, 110px); line-height: 1.0; letter-spacing: -0.025em;">
+              On time. On brief. Done.
+            </div>
+          </div>
+          <div class="face__weights">
+            <div class="face__weight">
+              <div class="specs__k">Light · 300</div>
+              <div class="glyph" style="font-family: var(--font-body); font-weight: 300;">Aa &amp; 0</div>
+            </div>
+            <div class="face__weight">
+              <div class="specs__k">Regular · 400</div>
+              <div class="glyph" style="font-family: var(--font-body); font-weight: 400;">Aa &amp; 0</div>
+            </div>
+            <div class="face__weight">
+              <div class="specs__k">Medium · 500</div>
+              <div class="glyph" style="font-family: var(--font-body); font-weight: 500;">Aa &amp; 0</div>
+            </div>
+            <div class="face__weight">
+              <div class="specs__k">Bold · 700</div>
+              <div class="glyph" style="font-family: var(--font-body); font-weight: 700;">Aa &amp; 0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="face">
+          <div class="face__head">
+            <div>
+              <div class="face__role">Mono · Spec</div>
+              <h3 class="face__name" style="font-family: var(--font-mono); font-size: 44px; letter-spacing: 0.01em;">JetBrains Mono</h3>
+              <p class="face__meta"><strong>The receipt.</strong> Eyebrows, timecodes, file paths, metadata, code. Anything that wants to feel measured. Tracked +0.04em–0.18em depending on role.</p>
+            </div>
+            <div class="face__bigsample" style="font-family: var(--font-mono); font-size: clamp(40px, 6vw, 80px); line-height: 1.1; letter-spacing: 0.02em;">
+              00:12:43:18
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">04</span><span>Type scale</span></div>
+      <div class="section__body">
+        <div>
+          <div class="scale-row">
+            <span class="name">display</span>
+            <span class="px">88 / 92 / -3.5</span>
+            <span class="sample" style="font-family: var(--font-display); font-weight: 900; font-size: 56px; line-height: 1; letter-spacing: -0.035em;">Making brand stories matter.</span>
+          </div>
+          <div class="scale-row">
+            <span class="name">h1</span>
+            <span class="px">64 / 110 / -2.0</span>
+            <span class="sample" style="font-family: var(--font-display); font-weight: 900; font-size: 44px; letter-spacing: -0.02em;">Page title</span>
+          </div>
+          <div class="scale-row">
+            <span class="name">h2</span>
+            <span class="px">40 / 120 / -1.0</span>
+            <span class="sample" style="font-family: var(--font-display); font-weight: 700; font-size: 32px; letter-spacing: -0.012em;">Section heading</span>
+          </div>
+          <div class="scale-row">
+            <span class="name">h3</span>
+            <span class="px">28 / 130 / 0</span>
+            <span class="sample" style="font-family: var(--font-display); font-weight: 700; font-size: 24px;">Component title</span>
+          </div>
+          <div class="scale-row">
+            <span class="name">lede</span>
+            <span class="px">21 / 145 / 0</span>
+            <span class="sample" style="font-family: var(--font-body); font-weight: 400; font-size: 19px; line-height: 1.45;">Intro paragraph at the top of a page.</span>
+          </div>
+          <div class="scale-row">
+            <span class="name">body</span>
+            <span class="px">17 / 160 / +1</span>
+            <span class="sample" style="font-family: var(--font-body); font-size: 16px; line-height: 1.6;">Default body — comfortable for sustained reading.</span>
+          </div>
+          <div class="scale-row">
+            <span class="name">small</span>
+            <span class="px">13 / 150 / +2</span>
+            <span class="sample" style="font-family: var(--font-body); font-size: 13px;">Captions, helper text, secondary metadata.</span>
+          </div>
+          <div class="scale-row">
+            <span class="name">mono</span>
+            <span class="px">12 / 150 / +6</span>
+            <span class="sample" style="font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em;">file_path · 00:01:24 · v1.2.0</span>
+          </div>
+          <div class="scale-row">
+            <span class="name">eyebrow</span>
+            <span class="px">11 / 130 / +18</span>
+            <span class="sample" style="font-family: var(--font-display); font-weight: 500; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-muted);">Section · Label</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">05</span><span>Roles</span></div>
+      <div class="section__body">
+        <div class="role-table">
+          <div class="role-row">
+            <span class="role-row__name">Headlines</span>
+            <span class="role-row__use">Page titles, hero copy, pull quotes. Always Museo Black or Bold. Outfit when Museo unavailable.</span>
+            <span class="role-row__tok">Museo / Outfit · 700–900</span>
+          </div>
+          <div class="role-row">
+            <span class="role-row__name">Eyebrows</span>
+            <span class="role-row__use">Section labels, navigation prefixes, stat captions. UPPERCASE, tracked.</span>
+            <span class="role-row__tok">Museo / Outfit · 500</span>
+          </div>
+          <div class="role-row">
+            <span class="role-row__name">Body</span>
+            <span class="role-row__use">Paragraphs, helper text, prose. Set in DM Sans for readability.</span>
+            <span class="role-row__tok">DM Sans · 400</span>
+          </div>
+          <div class="role-row">
+            <span class="role-row__name">UI labels</span>
+            <span class="role-row__use">Buttons, tabs, navigation links, form labels.</span>
+            <span class="role-row__tok">DM Sans · 500</span>
+          </div>
+          <div class="role-row">
+            <span class="role-row__name">Spec</span>
+            <span class="role-row__use">Timecodes, file paths, version numbers, code samples.</span>
+            <span class="role-row__tok">JetBrains Mono · 400</span>
+          </div>
+          <div class="role-row">
+            <span class="role-row__name">Wordmark</span>
+            <span class="role-row__use">Locked construction. Never reset. Use the SVG asset wherever possible. In editable environments (Slides, Canva), set in Outfit 300 + 700.</span>
+            <span class="role-row__tok">Museo / Outfit · 300 + 700</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="colophon">
+      <span><a href="color.html">← Color</a></span>
+      <span>Foundations · Typography</span>
+      <span><a href="motion.html">Motion →</a></span>
+    </div>
+  </main>
+</div>
+<script src="assets/include.js"></script>
+<script src="assets/chrome.js"></script>
+</body>
+</html>

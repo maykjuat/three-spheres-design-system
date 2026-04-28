@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tabs · Three Spheres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/tokens.css?v=3" />
+<style>
+  /* ===== Underline tabs (default) ===== */
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid var(--hairline);
+    gap: var(--s-6);
+  }
+  .tab {
+    position: relative;
+    padding: 14px 2px;
+    font-family: var(--font-body); font-weight: 500; font-size: 14.5px;
+    color: var(--fg-muted);
+    cursor: pointer;
+    transition: color var(--d-quick) var(--e-standard);
+    background: transparent; border: 0;
+  }
+  .tab:hover { color: var(--fg); }
+  .tab[aria-selected="true"] { color: var(--fg); }
+  .tab[aria-selected="true"]::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px;
+    height: 2px; background: var(--c-red);
+  }
+  .tab__count {
+    margin-left: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--fg-faint);
+    letter-spacing: 0.04em;
+  }
+  .tab[aria-selected="true"] .tab__count { color: var(--c-red); }
+  .tab:disabled { color: var(--fg-faint); pointer-events: none; }
+
+  .tabs--dense .tab { padding: 10px 2px; font-size: 13.5px; }
+
+  /* ===== Pill tabs (segmented) ===== */
+  .pills {
+    display: inline-flex;
+    background: var(--bg-sunken);
+    border-radius: var(--r-pill);
+    padding: 4px;
+    gap: 2px;
+  }
+  .pills__item {
+    padding: 8px 16px;
+    border-radius: var(--r-pill);
+    font-family: var(--font-body); font-weight: 500; font-size: 13.5px;
+    color: var(--fg-muted);
+    cursor: pointer;
+    transition: color var(--d-quick), background var(--d-quick) var(--e-standard);
+    background: transparent; border: 0;
+  }
+  .pills__item:hover { color: var(--fg); }
+  .pills__item[aria-selected="true"] {
+    background: var(--bg);
+    color: var(--fg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* ===== Boxed tabs (case-study filter) ===== */
+  .filtab {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .filtab__item {
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--r-pill);
+    font-family: var(--font-body); font-weight: 500; font-size: 13.5px;
+    color: var(--fg-muted);
+    background: var(--bg);
+    cursor: pointer;
+    transition: all var(--d-quick) var(--e-standard);
+  }
+  .filtab__item:hover { color: var(--fg); border-color: var(--fg); }
+  .filtab__item[aria-selected="true"] {
+    background: var(--c-red); color: white; border-color: var(--c-red);
+  }
+
+  /* ===== Vertical tabs ===== */
+  .vtabs {
+    display: grid; grid-template-columns: 220px 1fr;
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--bg);
+  }
+  @media (max-width: 720px){ .vtabs { grid-template-columns: 1fr; } }
+  .vtabs__list {
+    display: flex; flex-direction: column;
+    background: var(--bg-sunken);
+    border-right: 1px solid var(--hairline);
+    padding: var(--s-3);
+  }
+  @media (max-width: 720px){ .vtabs__list { border-right: 0; border-bottom: 1px solid var(--hairline); } }
+  .vtab {
+    text-align: left;
+    padding: 12px 14px;
+    font-family: var(--font-body); font-weight: 500; font-size: 14px;
+    color: var(--fg-muted);
+    cursor: pointer;
+    border-radius: var(--r-sm);
+    transition: all var(--d-quick);
+    background: transparent; border: 0;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .vtab:hover { color: var(--fg); background: rgba(0,0,0,0.04); }
+  .vtab[aria-selected="true"] {
+    background: var(--bg);
+    color: var(--fg);
+    box-shadow: var(--shadow-sm);
+  }
+  .vtab__num { font-family: var(--font-mono); font-size: 11px; color: var(--c-red); letter-spacing: 0.06em; }
+  .vtabs__panel {
+    padding: var(--s-8);
+  }
+  .vtabs__panel h4 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: 22px; letter-spacing: -0.012em; line-height: 1.2;
+    margin: 0 0 var(--s-3); max-width: 28ch;
+  }
+  .vtabs__panel p {
+    color: var(--fg-muted); font-size: 15px; line-height: 1.6;
+    max-width: 56ch; margin: 0 0 var(--s-3);
+  }
+
+  .panel-demo {
+    border: 1px dashed var(--hairline);
+    border-radius: var(--r-md);
+    padding: var(--s-6);
+    margin-top: var(--s-4);
+    background: var(--bg-sunken);
+    color: var(--fg-muted);
+    font-size: 14px;
+    font-family: var(--font-mono);
+    text-align: center;
+  }
+
+  .row-label {
+    font-family: var(--font-display); font-weight: 500; font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-faint);
+    margin-bottom: var(--s-3);
+  }
+
+  /* generic demo overrides */
+  .demo--clean { background: var(--bg); padding: var(--s-6); min-height: auto; align-items: stretch; flex-direction: column; }
+  .demo--clean.demo--center { align-items: center; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div data-include="sidebar"></div>
+  <main class="main">
+    <header class="page-head">
+      <div class="page-head__crumbs"><span>Components</span> / Tabs</div>
+      <h1 class="page-head__title">Tabs</h1>
+      <div class="red-band"></div>
+      <p class="page-head__lede">Tabs split content. They don't navigate. The red bar is the only confirmation needed — selected, active, here.</p>
+    </header>
+
+    <section class="section">
+      <div class="section__label"><span class="num">01</span><span>Underline · default</span></div>
+      <div class="section__body">
+        <div>
+          <div class="row-label">Standard underline tabs</div>
+          <div class="demo demo--clean">
+            <div role="tablist" class="tabs">
+              <button role="tab" class="tab" aria-selected="true">Overview</button>
+              <button role="tab" class="tab">Brief <span class="tab__count">·02</span></button>
+              <button role="tab" class="tab">Footage <span class="tab__count">·148</span></button>
+              <button role="tab" class="tab">Cuts <span class="tab__count">·06</span></button>
+              <button role="tab" class="tab">Final <span class="tab__count">·01</span></button>
+              <button role="tab" class="tab" disabled>Archive</button>
+            </div>
+            <div class="panel-demo">// Panel content for active tab</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="row-label">Dense — tables &amp; panels</div>
+          <div class="demo demo--clean">
+            <div role="tablist" class="tabs tabs--dense">
+              <button role="tab" class="tab" aria-selected="true">All</button>
+              <button role="tab" class="tab">Active</button>
+              <button role="tab" class="tab">In review</button>
+              <button role="tab" class="tab">Delivered</button>
+              <button role="tab" class="tab">Archived</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">02</span><span>Pills · segmented</span></div>
+      <div class="section__body">
+        <div>
+          <div class="row-label">View toggles</div>
+          <div class="demo demo--clean demo--center">
+            <div role="tablist" class="pills">
+              <button role="tab" class="pills__item" aria-selected="true">Grid</button>
+              <button role="tab" class="pills__item">List</button>
+              <button role="tab" class="pills__item">Timeline</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="row-label">Time range</div>
+          <div class="demo demo--clean demo--center">
+            <div role="tablist" class="pills">
+              <button role="tab" class="pills__item">7D</button>
+              <button role="tab" class="pills__item" aria-selected="true">30D</button>
+              <button role="tab" class="pills__item">90D</button>
+              <button role="tab" class="pills__item">YTD</button>
+              <button role="tab" class="pills__item">All</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">03</span><span>Filter chips</span></div>
+      <div class="section__body">
+        <div class="row-label">Case study filters</div>
+        <div class="demo demo--clean">
+          <div role="tablist" class="filtab">
+            <button role="tab" class="filtab__item" aria-selected="true">All work</button>
+            <button role="tab" class="filtab__item">Internal comms</button>
+            <button role="tab" class="filtab__item">Brand films</button>
+            <button role="tab" class="filtab__item">Recruitment</button>
+            <button role="tab" class="filtab__item">Event recap</button>
+            <button role="tab" class="filtab__item">CEO message</button>
+            <button role="tab" class="filtab__item">Documentary</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">04</span><span>Vertical · service explorer</span></div>
+      <div class="section__body">
+        <div class="vtabs">
+          <div role="tablist" class="vtabs__list">
+            <button role="tab" class="vtab" aria-selected="true"><span><span class="vtab__num">01 ·</span> Editing</span><span>→</span></button>
+            <button role="tab" class="vtab"><span><span class="vtab__num">02 ·</span> Production</span><span>→</span></button>
+            <button role="tab" class="vtab"><span><span class="vtab__num">03 ·</span> Concept</span><span>→</span></button>
+            <button role="tab" class="vtab"><span><span class="vtab__num">04 ·</span> Retainers</span><span>→</span></button>
+          </div>
+          <div class="vtabs__panel">
+            <div class="eyebrow">Pillar 01</div>
+            <h4>Video editing — your footage, in the right hands.</h4>
+            <p>You shot it. We shape it. From multi-cam interviews to event recaps, our edit suite handles the long edit, captions, color, and finishing. Most projects ship within 10 working days of footage delivery.</p>
+            <p>Includes: rough cut, two rounds of revisions, finishing pass, captions in two languages, and delivery in three aspect ratios.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">05</span><span>Rules</span></div>
+      <div class="section__body">
+        <div class="note"><strong>Tabs split. They don't navigate.</strong> If the destination has its own URL, it's a link, not a tab.</div>
+        <div class="note"><strong>One pattern per surface.</strong> Don't mix underline tabs and pills on the same view — pick one.</div>
+        <div class="note"><strong>Five or fewer.</strong> If you need more, you're describing a sidebar.</div>
+      </div>
+    </section>
+
+    <div class="colophon">
+      <span><a href="navigation.html">← Navigation</a></span>
+      <span>Components · Tabs</span>
+      <span><a href="cards.html">Cards →</a></span>
+    </div>
+  </main>
+</div>
+<script src="assets/include.js"></script>
+<script src="assets/chrome.js"></script>
+<script>
+  // Wire up tab toggling for demo
+  document.querySelectorAll('[role="tablist"]').forEach(list => {
+    list.querySelectorAll('[role="tab"]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        list.querySelectorAll('[role="tab"]').forEach(t => t.removeAttribute('aria-selected'));
+        tab.setAttribute('aria-selected', 'true');
+      });
+    });
+  });
+</script>
+</body>
+</html>

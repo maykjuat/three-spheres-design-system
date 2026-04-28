@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Badges · Three Spheres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/tokens.css?v=3" />
+<style>
+  /* ===== Badge ===== */
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-body); font-weight: 500; font-size: 12px;
+    line-height: 1;
+    padding: 5px 9px;
+    border-radius: var(--r-pill);
+    border: 1px solid transparent;
+    background: var(--bg-sunken);
+    color: var(--fg);
+    letter-spacing: 0.01em;
+  }
+  .badge--neutral { background: var(--bg-sunken); color: var(--fg); border-color: var(--hairline); }
+  .badge--accent  { background: var(--c-red); color: white; }
+  .badge--accent-soft { background: var(--accent-tint); color: var(--c-red); border-color: rgba(164,6,12,0.2); }
+  .badge--success { background: rgba(46, 125, 50, 0.12); color: #1F5F23; border-color: rgba(46, 125, 50, 0.2); }
+  .badge--warning { background: rgba(178, 106, 0, 0.12); color: #8E5500; border-color: rgba(178, 106, 0, 0.22); }
+  .badge--danger  { background: rgba(164, 6, 12, 0.10); color: var(--c-red); border-color: rgba(164,6,12,0.2); }
+  .badge--info    { background: rgba(31, 78, 121, 0.10); color: #1F4E79; border-color: rgba(31,78,121,0.2); }
+  .badge--dark    { background: var(--c-near-black); color: white; }
+  .badge--mono    { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; padding: 5px 8px; }
+
+  .badge--sm { font-size: 11px; padding: 3px 7px; }
+  .badge--lg { font-size: 13px; padding: 7px 12px; }
+
+  .badge .dot { width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
+
+  /* Square (notification count) */
+  .badge--square { border-radius: var(--r-xs); padding: 4px 7px; }
+
+  /* ===== Status ===== */
+  .status {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-body); font-weight: 500; font-size: 13px;
+  }
+  .status .dot {
+    width: 8px; height: 8px; border-radius: 999px;
+    box-shadow: 0 0 0 4px currentColor; opacity: 1;
+    background: currentColor;
+  }
+  .status .dot-wrap { color: var(--c-red); display: inline-flex; }
+  .status--live .dot-wrap { color: #2E7D32; }
+  .status--review .dot-wrap { color: #B26A00; }
+  .status--archived .dot-wrap { color: var(--fg-muted); }
+  .status .dot-wrap .dot { box-shadow: 0 0 0 3px rgba(255,255,255,0); animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(46,125,50,0.4); }
+    50%      { box-shadow: 0 0 0 6px rgba(46,125,50,0); }
+  }
+  .status--review .dot { animation-name: pulse-warn; }
+  @keyframes pulse-warn {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(178,106,0,0.4); }
+    50%      { box-shadow: 0 0 0 6px rgba(178,106,0,0); }
+  }
+
+  /* ===== Tag (removable) ===== */
+  .tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 4px 4px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--r-pill);
+    font-family: var(--font-body); font-weight: 500; font-size: 12.5px;
+    color: var(--fg);
+  }
+  .tag__close {
+    width: 18px; height: 18px; border-radius: 999px;
+    display: grid; place-items: center;
+    background: transparent;
+    color: var(--fg-muted);
+    transition: background var(--d-quick), color var(--d-quick);
+    cursor: pointer; border: 0;
+  }
+  .tag__close:hover { background: var(--c-red); color: white; }
+
+  /* Demo helpers */
+  .demo--row { gap: var(--s-3); justify-content: flex-start; flex-wrap: wrap; min-height: 100px; padding: var(--s-6); }
+  .row-label {
+    font-family: var(--font-display); font-weight: 500; font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-faint);
+    margin-bottom: var(--s-3);
+  }
+
+  .table { width: 100%; border-collapse: collapse; }
+  .table th, .table td { text-align: left; padding: 13px 0; vertical-align: middle; border-bottom: 1px solid var(--hairline); font-size: 14px; }
+  .table th { font-family: var(--font-display); font-weight: 700; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-muted); }
+  .table td.k { font-family: var(--font-display); font-weight: 500; font-size: 15px; padding-right: var(--s-6); width: 32%; }
+  .table td.v { color: var(--fg-muted); }
+
+  .panel {
+    border: 1px solid var(--hairline); border-radius: var(--r-md);
+    padding: var(--s-5);
+    background: var(--bg);
+  }
+  .panel-row {
+    display: grid; grid-template-columns: 1fr auto auto; gap: var(--s-4);
+    padding: var(--s-3) 0;
+    border-top: 1px solid var(--hairline);
+    align-items: center;
+  }
+  .panel-row:first-child { border-top: 0; }
+  .panel-row__title { font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: -0.005em; }
+  .panel-row__sub { font-family: var(--font-mono); font-size: 11.5px; color: var(--fg-muted); letter-spacing: 0.06em; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div data-include="sidebar"></div>
+  <main class="main">
+    <header class="page-head">
+      <div class="page-head__crumbs"><span>Components</span> / Badges</div>
+      <h1 class="page-head__title">Badges</h1>
+      <div class="red-band"></div>
+      <p class="page-head__lede">Small labels for status, category, and metadata. Default is quiet — color is reserved for genuine signal.</p>
+    </header>
+
+    <section class="section">
+      <div class="section__label"><span class="num">01</span><span>Variants</span></div>
+      <div class="section__body">
+        <div>
+          <div class="row-label">Tone</div>
+          <div class="demo demo--row">
+            <span class="badge badge--neutral">Neutral</span>
+            <span class="badge badge--accent-soft">Brand · soft</span>
+            <span class="badge badge--accent">Brand · solid</span>
+            <span class="badge badge--success"><span class="dot"></span>Delivered</span>
+            <span class="badge badge--warning"><span class="dot"></span>In review</span>
+            <span class="badge badge--danger"><span class="dot"></span>Blocked</span>
+            <span class="badge badge--info"><span class="dot"></span>Informational</span>
+            <span class="badge badge--dark">Featured</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="row-label">Sizes</div>
+          <div class="demo demo--row" style="align-items: center;">
+            <span class="badge badge--accent-soft badge--sm">Small</span>
+            <span class="badge badge--accent-soft">Default</span>
+            <span class="badge badge--accent-soft badge--lg">Large</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="row-label">Mono · spec labels</div>
+          <div class="demo demo--row">
+            <span class="badge badge--mono badge--neutral">v1.4.0</span>
+            <span class="badge badge--mono badge--neutral">FRA-DEU</span>
+            <span class="badge badge--mono badge--neutral">02:48</span>
+            <span class="badge badge--mono badge--neutral">16:9 · 1080p</span>
+            <span class="badge badge--mono badge--accent-soft">SHOT 04 · TAKE 02</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="row-label">Square · notification counts</div>
+          <div class="demo demo--row" style="align-items: center;">
+            <span class="badge badge--accent badge--square badge--sm">3</span>
+            <span class="badge badge--accent badge--square badge--sm">12</span>
+            <span class="badge badge--accent badge--square badge--sm">99+</span>
+            <span class="badge badge--neutral badge--square badge--sm">NEW</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">02</span><span>Status</span></div>
+      <div class="section__body">
+        <div class="demo demo--row" style="flex-direction: column; align-items: flex-start; gap: var(--s-3); padding: var(--s-6);">
+          <span class="status status--live"><span class="dot-wrap"><span class="dot"></span></span>Live · streaming to client review</span>
+          <span class="status status--review"><span class="dot-wrap"><span class="dot"></span></span>In review · awaiting client notes</span>
+          <span class="status"><span class="dot-wrap"><span class="dot"></span></span>Approved · ready for delivery</span>
+          <span class="status status--archived"><span class="dot-wrap"><span class="dot"></span></span>Archived · 03 March 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">03</span><span>Tags · removable</span></div>
+      <div class="section__body">
+        <div class="demo demo--row">
+          <span class="tag">Internal comms <button class="tag__close" aria-label="Remove">✕</button></span>
+          <span class="tag">CEO message <button class="tag__close" aria-label="Remove">✕</button></span>
+          <span class="tag">Recruitment <button class="tag__close" aria-label="Remove">✕</button></span>
+          <span class="tag">Brand film <button class="tag__close" aria-label="Remove">✕</button></span>
+          <span class="tag">Documentary <button class="tag__close" aria-label="Remove">✕</button></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">04</span><span>In context</span></div>
+      <div class="section__body">
+        <div class="panel">
+          <div class="panel-row">
+            <div>
+              <div class="panel-row__title">A Year of Listening · 2025 Wrap</div>
+              <div class="panel-row__sub">ALLIANZ · INTERNAL COMMS · 02:48</div>
+            </div>
+            <span class="badge badge--success"><span class="dot"></span>Delivered</span>
+            <span class="badge badge--mono badge--neutral">v3.2 final</span>
+          </div>
+          <div class="panel-row">
+            <div>
+              <div class="panel-row__title">The Quiet Floor · Radiology</div>
+              <div class="panel-row__sub">SIEMENS HEALTHINEERS · BRAND · 06:12</div>
+            </div>
+            <span class="badge badge--warning"><span class="dot"></span>In review</span>
+            <span class="badge badge--mono badge--neutral">v2.0 cut</span>
+          </div>
+          <div class="panel-row">
+            <div>
+              <div class="panel-row__title">Apprentice Stories · Q1 release</div>
+              <div class="panel-row__sub">DEUTSCHE BAHN · RECRUITMENT · 04:30</div>
+            </div>
+            <span class="badge badge--accent">New brief</span>
+            <span class="badge badge--mono badge--neutral">v0.1 draft</span>
+          </div>
+          <div class="panel-row">
+            <div>
+              <div class="panel-row__title">Founder Series · Episode 04</div>
+              <div class="panel-row__sub">N26 · BRAND · 08:20</div>
+            </div>
+            <span class="badge badge--danger"><span class="dot"></span>Blocked</span>
+            <span class="badge badge--mono badge--neutral">v1.5 wip</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">05</span><span>Rules</span></div>
+      <div class="section__body">
+        <div class="note"><strong>Default to neutral.</strong> Reach for color only when the badge is genuinely signalling something — not for visual variety.</div>
+        <div class="note"><strong>One badge per item, ideally.</strong> Two is allowed when status and version are both meaningful. Three is a panel, not a badge row.</div>
+        <div class="note"><strong>Title case for labels, ALL CAPS for spec.</strong> Mono badges are tracked +0.06em and uppercase. Body badges use sentence case.</div>
+      </div>
+    </section>
+
+    <div class="colophon">
+      <span><a href="cards.html">← Cards</a></span>
+      <span>Components · Badges</span>
+      <span><a href="index.html">Overview →</a></span>
+    </div>
+  </main>
+</div>
+<script src="assets/include.js"></script>
+<script src="assets/chrome.js"></script>
+</body>
+</html>

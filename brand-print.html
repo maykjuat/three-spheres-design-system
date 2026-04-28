@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Brand &amp; Voice · Three Spheres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/tokens.css?v=3" />
+<style>
+  @media print {
+    @page { size: A4; margin: 1.2cm 1.4cm; }
+
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    /* Hide nav chrome */
+    [data-include="sidebar"],
+    .page-head__crumbs,
+    .colophon { display: none !important; }
+
+    /* Reset app layout to plain flow */
+    .app { display: block !important; }
+    .main { padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
+
+    /* Page breaks between sections */
+    .section { break-inside: avoid; margin-bottom: 24pt; }
+
+    /* Remove overflow clipping */
+    * { overflow: visible !important; }
+
+    /* Disable animations/transitions */
+    * { transition: none !important; animation: none !important; }
+
+    /* Grids — let them reflow to single column on narrow print */
+    .three-q, .audience-grid { grid-template-columns: repeat(3, 1fr) !important; }
+    .voice-grid, .words { grid-template-columns: repeat(2, 1fr) !important; }
+
+    /* Tighter type for print */
+    .pull__quote { font-size: 28pt !important; }
+    .sig__txt { font-size: 16pt !important; }
+
+    /* Remove aspect-ratio constraints that can clip on print */
+    .q { aspect-ratio: unset !important; padding: 12pt !important; }
+
+    /* Page head */
+    .page-head { padding-bottom: 16pt !important; }
+    .page-head__title { font-size: 36pt !important; }
+  }
+</style>
+<style>
+  .pull {
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    padding: var(--s-10);
+    background: var(--bg-sunken);
+    position: relative;
+    overflow: hidden;
+  }
+  .pull::before {
+    content: "";
+    position: absolute; left: var(--s-10); top: 0; height: 4px; width: 80px;
+    background: var(--c-red);
+  }
+  .pull__quote {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(28px, 3.6vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: var(--s-6) 0 var(--s-3);
+    max-width: 28ch;
+  }
+  .pull__attr {
+    font-family: var(--font-display); font-weight: 500;
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted);
+  }
+
+  .three-q {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-3);
+  }
+  @media (max-width: 720px){ .three-q { grid-template-columns: 1fr; } }
+  .q {
+    background: var(--c-near-black); color: var(--c-off-white);
+    border-radius: var(--r-md);
+    padding: var(--s-8);
+    aspect-ratio: 4 / 3.4;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .q__num {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
+    color: var(--c-red-bright);
+  }
+  .q__txt {
+    font-family: var(--font-display); font-weight: 900;
+    font-size: 26px; line-height: 1.1; letter-spacing: -0.015em;
+  }
+
+  .table {
+    width: 100%; border-collapse: collapse;
+  }
+  .table th, .table td {
+    text-align: left; padding: 14px 0; vertical-align: top;
+    border-bottom: 1px solid var(--hairline); font-size: 15px;
+  }
+  .table th {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .table td.k {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: 17px;
+    color: var(--fg);
+    padding-right: var(--s-6);
+    width: 30%;
+  }
+  .table td.v { color: var(--fg-muted); }
+
+  .voice-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+    background: var(--hairline); border: 1px solid var(--hairline);
+    border-radius: var(--r-md); overflow: hidden;
+  }
+  @media (max-width: 720px){ .voice-grid { grid-template-columns: 1fr; } }
+  .voice {
+    background: var(--bg);
+    padding: var(--s-6);
+  }
+  .voice__head {
+    display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-3);
+  }
+  .tick, .cross {
+    width: 22px; height: 22px; display: grid; place-items: center;
+    border-radius: var(--r-pill); font-family: var(--font-display); font-weight: 900; font-size: 12px;
+  }
+  .tick { background: var(--c-red); color: white; }
+  .cross { background: var(--c-charcoal); color: white; }
+  .voice__title {
+    font-family: var(--font-display); font-weight: 700; font-size: 17px;
+  }
+  .voice ul { margin: 0; padding-left: 18px; color: var(--fg-muted); font-size: 14.5px; line-height: 1.6; }
+  .voice ul li { margin-bottom: 4px; }
+
+  .words {
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3);
+  }
+  @media (max-width: 720px){ .words { grid-template-columns: 1fr; } }
+  .words__col {
+    border: 1px solid var(--hairline); border-radius: var(--r-md);
+    padding: var(--s-6);
+    background: var(--bg-sunken);
+  }
+  .words__col h4 {
+    margin: 0 0 var(--s-4);
+    font-family: var(--font-display); font-weight: 700;
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  .words__col.use h4 { color: var(--c-red); }
+  .words__col.avoid h4 { color: var(--fg-muted); }
+  .word {
+    display: inline-block;
+    font-family: var(--font-display); font-weight: 500;
+    font-size: 14px;
+    padding: 5px 11px;
+    border-radius: var(--r-pill);
+    background: var(--bg);
+    margin: 3px 3px 3px 0;
+    border: 1px solid var(--border);
+  }
+  .words__col.avoid .word {
+    color: var(--fg-muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--c-red);
+    text-decoration-thickness: 1.5px;
+  }
+  .words__col.use .word { color: var(--fg); }
+
+  .signature-list {
+    display: flex; flex-direction: column; gap: 2px;
+    border-top: 1px solid var(--hairline);
+  }
+  .sig {
+    border-bottom: 1px solid var(--hairline);
+    padding: var(--s-4) 0;
+    display: flex; align-items: baseline; gap: var(--s-4);
+  }
+  .sig__num {
+    font-family: var(--font-mono); font-size: 11px; color: var(--c-red); letter-spacing: 0.1em;
+    flex-shrink: 0; width: 32px;
+  }
+  .sig__txt {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(18px, 2.2vw, 26px); line-height: 1.25; letter-spacing: -0.005em;
+  }
+
+  .audience-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-3);
+  }
+  @media (max-width: 820px){ .audience-grid { grid-template-columns: 1fr; } }
+  .audience {
+    border: 1px solid var(--hairline); border-radius: var(--r-md);
+    padding: var(--s-6);
+    background: var(--bg);
+    display: flex; flex-direction: column; gap: var(--s-3);
+  }
+  .audience__num {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--c-red);
+  }
+  .audience__title { font-family: var(--font-display); font-weight: 900; font-size: 22px; line-height: 1.15; letter-spacing: -0.015em; }
+  .audience__sub { color: var(--fg-muted); font-size: 14.5px; line-height: 1.55; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div data-include="sidebar"></div>
+  <main class="main">
+    <header class="page-head">
+      <div class="page-head__crumbs"><span>Get started</span> / Brand &amp; Voice</div>
+      <h1 class="page-head__title">Brand &amp; Voice</h1>
+      <div class="red-band"></div>
+      <p class="page-head__lede">Calm. Direct. Experienced. Warm without being soft. We sound like a senior creative partner who's done this before, doesn't panic, and always delivers.</p>
+    </header>
+
+    <section class="section">
+      <div class="section__label"><span class="num">01</span><span>Mission</span></div>
+      <div class="section__body">
+        <div class="pull">
+          <div class="pull__quote">To help businesses communicate clearly and connect deeply to create the change they seek.</div>
+          <div class="pull__attr">Three Spheres · Mission</div>
+        </div>
+        <div class="prose">
+          <p class="lede"><strong>A video production agency for corporate communicators.</strong></p>
+          <p>Built on three integrated pillars — Video Editing, Production Shoots, and Concept Development. Modular services that scale to campaign needs, timelines, and budgets. Our brand promise: dependable, efficient video production for busy corporate teams.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">02</span><span>The Three Questions</span></div>
+      <div class="section__body">
+        <p class="prose">Our editorial philosophy. Asked on every project, at every stage. They shape every cut, every transition, every moment we choose to hold or let go.</p>
+        <div class="three-q">
+          <div class="q"><div class="q__num">QUESTION · 01</div><div><div class="red-band" style="margin-bottom: var(--s-4);"></div><div class="q__txt">Who is this for?</div></div></div>
+          <div class="q"><div class="q__num">QUESTION · 02</div><div><div class="red-band" style="margin-bottom: var(--s-4);"></div><div class="q__txt">What should they feel?</div></div></div>
+          <div class="q"><div class="q__num">QUESTION · 03</div><div><div class="red-band" style="margin-bottom: var(--s-4);"></div><div class="q__txt">Did it land?</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">03</span><span>Audience</span></div>
+      <div class="section__body">
+        <p class="prose">Three primary client profiles. All share one core trait — they know what they want to say, but need help making it land.</p>
+        <div class="audience-grid">
+          <div class="audience">
+            <span class="audience__num">PROFILE · 01</span>
+            <span class="audience__title">The Comms or HR Manager</span>
+            <span class="audience__sub">Mid-level inside a large company. Internal comms, employee engagement, HR campaigns. They want one team that handles everything — without drama, without surprises.</span>
+          </div>
+          <div class="audience">
+            <span class="audience__num">PROFILE · 02</span>
+            <span class="audience__title">The Brand or Marketing Director</span>
+            <span class="audience__sub">Senior leader, external brand content. Higher stakes, bigger budget. They need a partner that thinks strategically — not just technically.</span>
+          </div>
+          <div class="audience">
+            <span class="audience__num">PROFILE · 03</span>
+            <span class="audience__title">The CEO or Founder</span>
+            <span class="audience__sub">The decision-maker. Commissioning a flagship film. Wants a creative partner who listens, asks good questions, and translates vision into a real film.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">04</span><span>Voice rules</span></div>
+      <div class="section__body">
+        <div class="voice-grid">
+          <div class="voice">
+            <div class="voice__head"><span class="tick">✓</span><span class="voice__title">How we sound</span></div>
+            <ul>
+              <li>Short, complete sentences. Say what you mean.</li>
+              <li>Use "you" more than "we."</li>
+              <li>Acknowledge the client's reality before offering a solution.</li>
+              <li>Be specific — prices, timelines, deliverables, outcomes.</li>
+              <li>Dry wit is welcome. Forced warmth is not.</li>
+              <li>Let the work speak. Don't oversell.</li>
+            </ul>
+          </div>
+          <div class="voice">
+            <div class="voice__head"><span class="cross">✕</span><span class="voice__title">How we don't sound</span></div>
+            <ul>
+              <li>No exclamation points in professional copy.</li>
+              <li>No superlatives — "world-class," "best-in-class."</li>
+              <li>No filler — "passionate team," "creative solutions."</li>
+              <li>No jargon a non-video person wouldn't understand.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="words">
+          <div class="words__col use">
+            <h4>Words we use</h4>
+            <span class="word">video</span><span class="word">footage</span><span class="word">content</span><span class="word">assets</span><span class="word">edit</span><span class="word">cut</span><span class="word">frame</span><span class="word">story</span><span class="word">audience</span><span class="word">deliver</span><span class="word">on brief</span><span class="word">on time</span><span class="word">structured</span><span class="word">dependable</span><span class="word">clear</span><span class="word">landed</span><span class="word">craft</span><span class="word">intentional</span><span class="word">reach</span>
+          </div>
+          <div class="words__col avoid">
+            <h4>Words we avoid</h4>
+            <span class="word">passionate</span><span class="word">innovative</span><span class="word">seamless</span><span class="word">world-class</span><span class="word">leverage</span><span class="word">synergy</span><span class="word">solutions</span><span class="word">bespoke</span><span class="word">groundbreaking</span><span class="word">cutting-edge</span><span class="word">creative solutions</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">05</span><span>Signature phrases</span></div>
+      <div class="section__body">
+        <p class="prose">These appear consistently across all Three Spheres communications. Use them verbatim — don't paraphrase.</p>
+        <div class="signature-list">
+          <div class="sig"><span class="sig__num">01</span><span class="sig__txt">Making brand stories matter.</span></div>
+          <div class="sig"><span class="sig__num">02</span><span class="sig__txt">Who is this for? What should they feel? Did it land?</span></div>
+          <div class="sig"><span class="sig__num">03</span><span class="sig__txt">We handle it.</span></div>
+          <div class="sig"><span class="sig__num">04</span><span class="sig__txt">No surprises.</span></div>
+          <div class="sig"><span class="sig__num">05</span><span class="sig__txt">You'll always know where things stand.</span></div>
+          <div class="sig"><span class="sig__num">06</span><span class="sig__txt">Your footage, in the right hands.</span></div>
+          <div class="sig"><span class="sig__num">07</span><span class="sig__txt">The video isn't for the client. It's for whoever's watching.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">06</span><span>The voice test</span></div>
+      <div class="section__body">
+        <div class="note">Before publishing any piece of copy, ask: <strong>"Would a tired, busy professional find this reassuring — or would they roll their eyes?"</strong> If it sounds like it could come from any agency in any industry, rewrite it. It should sound like it could only come from Three Spheres.</div>
+      </div>
+    </section>
+
+    <div class="colophon">
+      <span><a href="index.html">← Overview</a></span>
+      <span>Get started · Brand &amp; Voice</span>
+      <span><a href="logo.html">Logo →</a></span>
+    </div>
+  </main>
+</div>
+<script src="assets/include.js"></script>
+<script src="assets/chrome.js"></script>
+<script>
+  document.fonts.ready.then(function() {
+    setTimeout(function() { window.print(); }, 500);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Logo · Three Spheres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/tokens.css?v=3" />
+<style>
+  .logo-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-3);
+  }
+  @media (max-width: 720px){ .logo-grid { grid-template-columns: 1fr; } }
+  .logo-tile {
+    border: 1px solid var(--hairline); border-radius: var(--r-md);
+    padding: var(--s-8);
+    display: flex; flex-direction: column; gap: var(--s-4);
+    align-items: center; justify-content: center;
+    min-height: 240px;
+    background: var(--bg);
+    text-align: center;
+  }
+  .logo-tile.dark { background: var(--c-near-black); color: var(--c-off-white); }
+  .logo-tile.tint { background: var(--c-off-white); }
+  .logo-tile img { max-width: 70%; height: auto; max-height: 130px; object-fit: contain; }
+  .logo-tile__name {
+    font-family: var(--font-display); font-weight: 700; font-size: 14px;
+  }
+  .logo-tile__sub {
+    font-family: var(--font-display); font-weight: 500; font-size: 10.5px;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted);
+  }
+  .logo-tile.dark .logo-tile__sub { color: rgba(255,255,255,0.6); }
+
+  .wordmark-demo {
+    background: var(--bg-sunken);
+    border-radius: var(--r-md);
+    padding: var(--s-12);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .wordmark-demo .wordmark { font-size: clamp(56px, 9vw, 120px); }
+  .wordmark-demo .label {
+    position: absolute; top: 14px; left: 16px;
+    font-family: var(--font-display); font-weight: 500; font-size: 10.5px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-faint);
+  }
+  .wordmark-callout {
+    position: absolute; bottom: 14px; right: 16px;
+    font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted);
+  }
+
+  .annotated {
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3);
+  }
+  @media (max-width: 720px){ .annotated { grid-template-columns: 1fr; } }
+  .anno {
+    border: 1px solid var(--hairline); border-radius: var(--r-md);
+    padding: var(--s-6);
+    background: var(--bg);
+  }
+  .anno__weight {
+    font-family: var(--font-mono); font-size: 11px; color: var(--c-red); letter-spacing: 0.08em; margin-bottom: 6px;
+  }
+  .anno__sample {
+    font-family: var(--font-display);
+    font-size: 60px;
+    color: var(--fg);
+    line-height: 1;
+    margin-bottom: var(--s-3);
+  }
+  .anno__sample.light { font-weight: 300; }
+  .anno__sample.bold { font-weight: 700; }
+  .anno__caption { color: var(--fg-muted); font-size: 14px; }
+
+  .clearspace {
+    background: var(--bg-sunken);
+    border-radius: var(--r-md);
+    padding: var(--s-10);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .clearspace__frame {
+    border: 1px dashed var(--c-red);
+    padding: 36px;
+    border-radius: var(--r-sm);
+    position: relative;
+  }
+  .clearspace__frame::before, .clearspace__frame::after {
+    content: ""; position: absolute; background: var(--c-red); opacity: 0.6;
+  }
+  .clearspace__frame::before { left: 8px; top: 8px; width: 16px; height: 16px; border-radius: 999px; }
+  .clearspace__frame::after { right: 8px; bottom: 8px; width: 16px; height: 16px; border-radius: 999px; }
+  .clearspace img { display: block; height: 80px; width: auto; }
+
+  .size-table .table td.k { font-family: var(--font-display); font-weight: 700; }
+
+  .donts {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-3);
+  }
+  @media (max-width: 820px){ .donts { grid-template-columns: 1fr; } }
+  .dont {
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    padding: var(--s-5);
+    background: var(--bg);
+    display: flex; flex-direction: column; gap: var(--s-3);
+  }
+  .dont__visual {
+    background: var(--bg-sunken);
+    border-radius: var(--r-sm);
+    padding: var(--s-5);
+    height: 110px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .dont__visual.skew img { transform: skewX(-15deg); }
+  .dont__visual.tint img { filter: hue-rotate(120deg); }
+  .dont__visual.busy {
+    background-image: repeating-linear-gradient(45deg, #444, #444 8px, #888 8px, #888 16px);
+  }
+  .dont__visual.busy img { filter: drop-shadow(0 1px 0 rgba(0,0,0,.6)); }
+  .dont__visual img { max-width: 80%; max-height: 80%; }
+  .dont__visual::after {
+    content: "";
+    position: absolute; top: 8px; right: 8px;
+    width: 22px; height: 22px;
+    background: var(--c-red);
+    color: white; border-radius: 999px;
+    display: grid; place-items: center;
+    font-family: var(--font-display); font-weight: 900; font-size: 14px;
+  }
+  .dont__visual::after { content: "✕"; }
+  .dont__txt {
+    font-family: var(--font-display); font-weight: 500; font-size: 13px;
+    color: var(--fg-muted);
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div data-include="sidebar"></div>
+  <main class="main">
+    <header class="page-head">
+      <div class="page-head__crumbs"><span>Get started</span> / Logo</div>
+      <h1 class="page-head__title">Logo</h1>
+      <div class="red-band"></div>
+      <p class="page-head__lede">The three-sphere mark and the threespheres wordmark — used together when space allows. Built on a two-weight wordmark that must never be altered.</p>
+    </header>
+
+    <section class="section">
+      <div class="section__label"><span class="num">01</span><span>Variants</span></div>
+      <div class="section__body">
+        <p class="prose"><strong>Vertical is the default.</strong> Use it whenever space allows. Horizontal is for tight headers, navigation, and email signatures.</p>
+        <div class="logo-grid">
+          <div class="logo-tile">
+            <img src="assets/logo/vertical-color.png" alt="Three Spheres vertical color logo" />
+            <div class="logo-tile__name">Vertical · Color</div>
+            <div class="logo-tile__sub">Default · Use whenever space allows</div>
+          </div>
+          <div class="logo-tile">
+            <img src="assets/logo/horizontal-color.png" alt="Three Spheres horizontal color logo" />
+            <div class="logo-tile__name">Horizontal · Color</div>
+            <div class="logo-tile__sub">Headers · Nav · Signatures</div>
+          </div>
+          <div class="logo-tile dark">
+            <img src="assets/logo/vertical-white.png" alt="Three Spheres vertical white logo on dark" />
+            <div class="logo-tile__name">Vertical · White</div>
+            <div class="logo-tile__sub">For dark backgrounds</div>
+          </div>
+          <div class="logo-tile">
+            <img src="assets/logo/horizontal-bw.png" alt="Three Spheres monochrome black and white" />
+            <div class="logo-tile__name">Monochrome · BW</div>
+            <div class="logo-tile__sub">Print · Fax · Embossing</div>
+          </div>
+          <div class="logo-tile">
+            <img src="assets/logo/icon-solid-red.png" alt="Three Spheres icon solid red" />
+            <div class="logo-tile__name">Icon · Solid Red</div>
+            <div class="logo-tile__sub">Favicons · App icons · Watermarks</div>
+          </div>
+          <div class="logo-tile tint">
+            <img src="assets/logo/icon-gradient.png" alt="Three Spheres icon with gradient red band" />
+            <div class="logo-tile__name">Icon · Gradient Band</div>
+            <div class="logo-tile__sub">Hero sections · Video intros · Large format</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">02</span><span>Dark backgrounds</span></div>
+      <div class="section__body">
+        <p class="prose">On dark backgrounds, use the <strong>Color on Dark</strong> variants — red icon, white wordmark. Never place the standard color logo (dark text) on a dark surface. Never use the all-white variant when a colored icon is available.</p>
+        <div class="logo-grid">
+          <div class="logo-tile dark" style="min-height: 280px;">
+            <img src="assets/logos/vertical-color-darkbg.png" alt="Three Spheres vertical — red icon, white text, dark background" />
+            <div class="logo-tile__name">Vertical · Color on Dark</div>
+            <div class="logo-tile__sub">Default dark-background usage</div>
+          </div>
+          <div class="logo-tile dark" style="min-height: 280px;">
+            <img src="assets/logos/horizontal-color-darkbg.png" alt="Three Spheres horizontal — red icon, white text, dark background" />
+            <div class="logo-tile__name">Horizontal · Color on Dark</div>
+            <div class="logo-tile__sub">Headers · Nav · Dark-mode UI</div>
+          </div>
+          <div class="logo-tile dark" style="grid-column: 1 / -1; min-height: 240px;">
+            <img src="assets/logos/vertical-color-tagline-darkbg.png" alt="Three Spheres vertical with tagline — dark background" style="max-height: 180px;" />
+            <div class="logo-tile__name">Vertical with Tagline · Color on Dark</div>
+            <div class="logo-tile__sub">Brand campaigns · Video intros · Presentations</div>
+          </div>
+        </div>
+        <div class="note" style="margin-top: var(--s-6);">
+          <strong>Why red + white on dark?</strong> The red icon retains brand recognition and contrast at all sizes. The white wordmark ensures legibility. Together they maintain the two-element visual hierarchy — coloured mark, neutral type — that defines the identity across all backgrounds.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">03</span><span>Wordmark</span></div>
+      <div class="section__body">
+        <p class="prose"><strong>The wordmark uses a two-weight system that is core to the brand identity.</strong> "three" is set in light. "spheres" is set in bold. This light-to-bold shift creates visual rhythm and emphasizes "spheres" as the kinetic, defining word. <em>This treatment must never be altered.</em></p>
+
+        <div class="wordmark-demo">
+          <span class="label">Wordmark · Locked construction</span>
+          <span class="wordmark"><span class="three">three</span><span class="spheres">spheres</span></span>
+          <span class="wordmark-callout">color: #333333</span>
+        </div>
+
+        <div class="annotated">
+          <div class="anno">
+            <div class="anno__weight">"three" · Museo / Outfit · 300 Light</div>
+            <div class="anno__sample light">three</div>
+            <div class="anno__caption">Open, generous spacing. Quiet voice — sets up the contrast.</div>
+          </div>
+          <div class="anno">
+            <div class="anno__weight">"spheres" · Museo / Outfit · 700 Bold</div>
+            <div class="anno__sample bold">spheres</div>
+            <div class="anno__caption">Sturdy, kinetic, defining. The weight where the mark earns its presence.</div>
+          </div>
+        </div>
+
+        <div class="note"><strong>Note on Museo vs. Museo Sans.</strong> The wordmark uses <strong>Museo</strong> (slab-influenced), not Museo Sans (geometric). These are two distinct typefaces. In digital-only contexts where Museo is unavailable, the wordmark image asset must be used — never reset in another typeface.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">04</span><span>Clear space</span></div>
+      <div class="section__body">
+        <p class="prose">The minimum clear space around any logo variant equals <strong>the height of one sphere</strong> in the icon. No text, graphic element, or container edge should intrude.</p>
+        <div class="clearspace">
+          <div class="clearspace__frame">
+            <img src="assets/logo/horizontal-color.png" alt="" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">05</span><span>Minimum sizes</span></div>
+      <div class="section__body size-table">
+        <table class="table">
+          <thead><tr><th>Format</th><th>Minimum width</th><th>Below this · use</th></tr></thead>
+          <tbody>
+            <tr><td class="k">Vertical (icon + text)</td><td>120px / 30mm</td><td>Icon only</td></tr>
+            <tr><td class="k">Horizontal lockup</td><td>180px / 45mm</td><td>Icon only</td></tr>
+            <tr><td class="k">Icon only</td><td>32px / 8mm</td><td>Don't use</td></tr>
+            <tr><td class="k">Square profile</td><td>48px / 12mm</td><td>Icon only</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">06</span><span>Don'ts</span></div>
+      <div class="section__body">
+        <div class="donts">
+          <div class="dont">
+            <div class="dont__visual skew"><img src="assets/logo/horizontal-color.png" alt="" /></div>
+            <div class="dont__txt">Don't skew, stretch, or rotate the lockup.</div>
+          </div>
+          <div class="dont">
+            <div class="dont__visual tint"><img src="assets/logo/horizontal-color.png" alt="" /></div>
+            <div class="dont__txt">Don't recolor. The red is always #A4060C.</div>
+          </div>
+          <div class="dont">
+            <div class="dont__visual busy"><img src="assets/logo/vertical-white.png" alt="" /></div>
+            <div class="dont__txt">Don't place on busy or low-contrast backgrounds.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="colophon">
+      <span><a href="brand.html">← Brand &amp; Voice</a></span>
+      <span>Get started · Logo</span>
+      <span><a href="color.html">Color →</a></span>
+    </div>
+  </main>
+</div>
+<script src="assets/include.js"></script>
+<script src="assets/chrome.js"></script>
+</body>
+</html>

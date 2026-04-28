@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Motion · Three Spheres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/tokens.css?v=3" />
+<style>
+  .duration-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    background: var(--hairline); border: 1px solid var(--hairline);
+    border-radius: var(--r-lg); overflow: hidden;
+  }
+  @media (max-width: 820px) { .duration-grid { grid-template-columns: repeat(2, 1fr); } }
+  .dcell { background: var(--bg); padding: var(--s-6); display: flex; flex-direction: column; gap: var(--s-3); cursor: pointer; }
+  .dcell:hover .dot-track { background: var(--bg-muted); }
+  .dcell__name { font-family: var(--font-display); font-weight: 700; font-size: 24px; letter-spacing: -0.015em; }
+  .dcell__ms { font-family: var(--font-mono); font-size: 12px; color: var(--fg-faint); letter-spacing: 0.06em; text-transform: uppercase; }
+  .dcell__use { color: var(--fg-muted); font-size: 14px; }
+  .dot-track { height: 28px; border-radius: 999px; background: var(--bg-sunken); position: relative; overflow: hidden; }
+  .dot-track::after {
+    content: ""; position: absolute; left: 4px; top: 4px;
+    width: 20px; height: 20px; border-radius: 999px;
+    background: var(--accent);
+    animation-name: glide; animation-iteration-count: infinite;
+    animation-timing-function: var(--e-standard);
+    animation-direction: alternate;
+  }
+  @keyframes glide { from { transform: translateX(0); } to { transform: translateX(calc(100% + 200px - 28px)); } }
+
+  .dcell.q .dot-track::after { animation-duration: 120ms; }
+  .dcell.b .dot-track::after { animation-duration: 200ms; }
+  .dcell.s .dot-track::after { animation-duration: 360ms; }
+  .dcell.g .dot-track::after { animation-duration: 620ms; }
+
+  .curve-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px;
+    background: var(--hairline); border: 1px solid var(--hairline);
+    border-radius: var(--r-lg); overflow: hidden;
+  }
+  @media (max-width: 820px) { .curve-grid { grid-template-columns: repeat(2, 1fr); } }
+  .ccell { background: var(--bg); padding: var(--s-5); display: flex; flex-direction: column; gap: var(--s-3); }
+  .ccell__svg { background: var(--bg-sunken); border-radius: var(--r-md); aspect-ratio: 1 / 1; padding: 14px; }
+  .ccell__name { font-family: var(--font-display); font-weight: 700; font-size: 17px; letter-spacing: -0.008em; }
+  .ccell__expr { font-family: var(--font-mono); font-size: 11px; color: var(--fg-faint); letter-spacing: 0.04em; word-break: break-all; }
+  .ccell__use { font-size: 13px; color: var(--fg-muted); }
+
+  .play-area {
+    border: 1px solid var(--hairline); border-radius: var(--r-lg);
+    padding: var(--s-12);
+    background: var(--bg-sunken);
+    display: flex; flex-direction: column; gap: var(--s-6);
+    align-items: center;
+  }
+  .play-row { display: flex; gap: var(--s-3); flex-wrap: wrap; justify-content: center; }
+  .play-btn {
+    padding: 10px 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-pill);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    transition: color var(--d-quick), border-color var(--d-quick), background var(--d-quick);
+  }
+  .play-btn:hover { color: var(--fg); border-color: var(--fg); }
+  .play-target {
+    width: 64px; height: 64px;
+    background: var(--accent);
+    border-radius: var(--r-lg);
+  }
+  .play-strip {
+    width: 100%; max-width: 720px; height: 80px; position: relative;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .play-strip::before, .play-strip::after {
+    content: ""; position: absolute; top: 50%; transform: translateY(-50%);
+    width: 1px; height: 16px; background: var(--border-strong);
+  }
+  .play-strip::before { left: 0; }
+  .play-strip::after { right: 0; }
+  .play-strip .ball {
+    position: absolute; top: 50%; left: 0;
+    width: 24px; height: 24px; border-radius: 999px; background: var(--accent);
+    transform: translate(-12px, -50%);
+  }
+  .running .ball { transform: translate(calc(100% + 12px - 24px), -50%) translateY(-50%) translate(-12px,0); }
+
+  .recipe {
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+  .recipe__row {
+    display: grid; grid-template-columns: 200px 1fr 200px;
+    align-items: center;
+    border-top: 1px solid var(--hairline);
+    padding: var(--s-5) var(--s-6);
+    gap: var(--s-6);
+  }
+  .recipe__row:first-child { border-top: 0; }
+  .recipe__name { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+  .recipe__use { color: var(--fg-muted); font-size: 14px; }
+  .recipe__tok { font-family: var(--font-mono); font-size: 12px; color: var(--fg-muted); letter-spacing: 0.04em; text-align: right; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div data-include="sidebar"></div>
+  <main class="main">
+    <header class="page-head">
+      <div class="page-head__crumbs"><span>Foundations</span> / Motion</div>
+      <h1 class="page-head__title">Motion</h1>
+      <div class="red-band"></div>
+      <p class="page-head__lede">Motion is information. Four durations, five curves, and clear rules for when each is allowed to speak.</p>
+    </header>
+
+    <section class="section">
+      <div class="section__label"><span class="num">01</span><span>Durations</span></div>
+      <div class="section__body">
+        <div class="duration-grid">
+          <div class="dcell q">
+            <span class="dcell__ms">--d-quick · 120ms</span>
+            <span class="dcell__name">Quick</span>
+            <div class="dot-track" aria-hidden="true"></div>
+            <span class="dcell__use">Hover, focus, micro-interactions. Below conscious notice.</span>
+          </div>
+          <div class="dcell b">
+            <span class="dcell__ms">--d-base · 200ms</span>
+            <span class="dcell__name">Base</span>
+            <div class="dot-track" aria-hidden="true"></div>
+            <span class="dcell__use">Default — toggles, dropdowns, tab switches.</span>
+          </div>
+          <div class="dcell s">
+            <span class="dcell__ms">--d-slow · 360ms</span>
+            <span class="dcell__name">Slow</span>
+            <div class="dot-track" aria-hidden="true"></div>
+            <span class="dcell__use">Sheets, drawers, modal entrance.</span>
+          </div>
+          <div class="dcell g">
+            <span class="dcell__ms">--d-grand · 620ms</span>
+            <span class="dcell__name">Grand</span>
+            <div class="dot-track" aria-hidden="true"></div>
+            <span class="dcell__use">Page entrance, hero reveals. Used sparingly.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">02</span><span>Curves</span></div>
+      <div class="section__body">
+        <div class="curve-grid">
+          <div class="ccell">
+            <svg class="ccell__svg" viewBox="0 0 100 100">
+              <path d="M 4 96 C 36 88 60 16 96 4" stroke="var(--accent)" stroke-width="2" fill="none" />
+              <line x1="4" y1="96" x2="96" y2="4" stroke="var(--hairline)" stroke-width="1" />
+            </svg>
+            <div class="ccell__name">Standard</div>
+            <div class="ccell__expr">cubic-bezier(.32,.08,.24,1)</div>
+            <div class="ccell__use">Default. Use unless you have a reason not to.</div>
+          </div>
+          <div class="ccell">
+            <svg class="ccell__svg" viewBox="0 0 100 100">
+              <path d="M 4 96 C 24 96 4 4 96 4" stroke="var(--accent)" stroke-width="2" fill="none" />
+              <line x1="4" y1="96" x2="96" y2="4" stroke="var(--hairline)" stroke-width="1" />
+            </svg>
+            <div class="ccell__name">Emphasized</div>
+            <div class="ccell__expr">cubic-bezier(.2,0,0,1)</div>
+            <div class="ccell__use">Sheets, drawers, anything that arrives with intent.</div>
+          </div>
+          <div class="ccell">
+            <svg class="ccell__svg" viewBox="0 0 100 100">
+              <path d="M 4 96 C 4 96 4 4 96 4" stroke="var(--accent)" stroke-width="2" fill="none" />
+              <line x1="4" y1="96" x2="96" y2="4" stroke="var(--hairline)" stroke-width="1" />
+            </svg>
+            <div class="ccell__name">Decelerate</div>
+            <div class="ccell__expr">cubic-bezier(0,0,.2,1)</div>
+            <div class="ccell__use">Entry — element appearing on screen.</div>
+          </div>
+          <div class="ccell">
+            <svg class="ccell__svg" viewBox="0 0 100 100">
+              <path d="M 4 96 C 40 96 96 96 96 4" stroke="var(--accent)" stroke-width="2" fill="none" />
+              <line x1="4" y1="96" x2="96" y2="4" stroke="var(--hairline)" stroke-width="1" />
+            </svg>
+            <div class="ccell__name">Accelerate</div>
+            <div class="ccell__expr">cubic-bezier(.4,0,1,1)</div>
+            <div class="ccell__use">Exit — element leaving screen.</div>
+          </div>
+          <div class="ccell">
+            <svg class="ccell__svg" viewBox="0 0 100 110">
+              <path d="M 4 96 C 34 96 60 -10 96 4" stroke="var(--accent)" stroke-width="2" fill="none" />
+              <line x1="4" y1="96" x2="96" y2="4" stroke="var(--hairline)" stroke-width="1" />
+            </svg>
+            <div class="ccell__name">Spring</div>
+            <div class="ccell__expr">cubic-bezier(.34,1.56,.64,1)</div>
+            <div class="ccell__use">A small overshoot. Toggles, success.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">03</span><span>Try it</span></div>
+      <div class="section__body">
+        <div class="play-area">
+          <div class="play-strip" id="strip">
+            <span class="ball" id="ball"></span>
+          </div>
+          <div class="play-row">
+            <button class="play-btn" data-curve="var(--e-standard)" data-dur="200ms">Standard 200</button>
+            <button class="play-btn" data-curve="var(--e-emphasized)" data-dur="360ms">Emphasized 360</button>
+            <button class="play-btn" data-curve="var(--e-decelerate)" data-dur="360ms">Decelerate 360</button>
+            <button class="play-btn" data-curve="var(--e-accelerate)" data-dur="200ms">Accelerate 200</button>
+            <button class="play-btn" data-curve="var(--e-spring)" data-dur="620ms">Spring 620</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">04</span><span>Recipes</span></div>
+      <div class="section__body">
+        <div class="recipe">
+          <div class="recipe__row">
+            <div class="recipe__name">Hover</div>
+            <div class="recipe__use">Color, border, opacity changes on pointer enter.</div>
+            <div class="recipe__tok">--d-quick · standard</div>
+          </div>
+          <div class="recipe__row">
+            <div class="recipe__name">Toggle</div>
+            <div class="recipe__use">Switches, segmented controls, theme flip.</div>
+            <div class="recipe__tok">--d-base · spring</div>
+          </div>
+          <div class="recipe__row">
+            <div class="recipe__name">Sheet / drawer</div>
+            <div class="recipe__use">Side panels, modals appearing.</div>
+            <div class="recipe__tok">--d-slow · emphasized</div>
+          </div>
+          <div class="recipe__row">
+            <div class="recipe__name">Page entrance</div>
+            <div class="recipe__use">Hero reveal, route transitions. One per visit.</div>
+            <div class="recipe__tok">--d-grand · decelerate</div>
+          </div>
+          <div class="recipe__row">
+            <div class="recipe__name">Exit</div>
+            <div class="recipe__use">Element leaving. Always faster than entry.</div>
+            <div class="recipe__tok">--d-quick · accelerate</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="colophon">
+      <span><a href="typography.html">← Typography</a></span>
+      <span>Foundations · Motion</span>
+      <span><a href="buttons.html">Buttons →</a></span>
+    </div>
+  </main>
+</div>
+<script src="assets/include.js"></script>
+<script src="assets/chrome.js"></script>
+<script>
+  (function () {
+    const ball = document.getElementById('ball');
+    let dir = 1;
+    document.querySelectorAll('[data-curve]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const curve = btn.dataset.curve;
+        const dur = btn.dataset.dur;
+        ball.style.transition = `transform ${dur} ${curve}`;
+        const strip = document.getElementById('strip');
+        const max = strip.clientWidth - 24;
+        dir = -dir;
+        ball.style.transform = (dir > 0)
+          ? `translate(${max}px, -50%)`
+          : `translate(0px, -50%)`;
+      });
+    });
+    ball.style.transform = 'translate(0px, -50%)';
+  })();
+</script>
+</body>
+</html>

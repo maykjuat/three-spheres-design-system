@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Color · Three Spheres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/tokens.css?v=3" />
+<style>
+  .swatch-row {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-3);
+  }
+  @media (max-width: 720px){ .swatch-row { grid-template-columns: 1fr; } }
+  .swatch {
+    border-radius: var(--r-md);
+    padding: var(--s-6);
+    aspect-ratio: 1.6 / 1;
+    display: flex; flex-direction: column; justify-content: space-between;
+    color: white;
+    position: relative;
+  }
+  .swatch__role { font-family: var(--font-display); font-weight: 500; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.8; }
+  .swatch__name { font-family: var(--font-display); font-weight: 900; font-size: 36px; letter-spacing: -0.015em; line-height: 1; }
+  .swatch__hex  { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.04em; }
+
+  .ext-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr); border: 1px solid var(--hairline); border-radius: var(--r-md); overflow: hidden;
+  }
+  @media (max-width: 820px){ .ext-grid { grid-template-columns: repeat(3, 1fr); } }
+  .ext { aspect-ratio: 1 / 1.3; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.02em; }
+
+  .ratio {
+    display: grid; grid-template-columns: 60fr 25fr 10fr 5fr; height: 64px; border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--hairline);
+  }
+  .ratio div { display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 700; font-size: 13px; }
+  .ratio .a { background: var(--c-off-white); color: var(--c-charcoal); }
+  .ratio .b { background: var(--c-charcoal); color: white; }
+  .ratio .c { background: var(--c-red); color: white; }
+  .ratio .d { background: var(--c-medium-gray); color: white; }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+  @media (max-width: 720px){ .pair { grid-template-columns: 1fr; } }
+  .theme-card {
+    border-radius: var(--r-md);
+    padding: var(--s-8);
+    min-height: 240px;
+    display: flex; flex-direction: column; gap: var(--s-4);
+    border: 1px solid var(--hairline);
+  }
+  .theme-card.light { background: white; color: var(--c-charcoal); }
+  .theme-card.dark  { background: var(--c-near-black); color: var(--c-off-white); border-color: #2A2A2A; }
+  .theme-card .label { font-family: var(--font-display); font-weight: 500; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.7; }
+  .theme-card .h {
+    font-family: var(--font-display); font-weight: 900; font-size: 32px; line-height: 1.1; letter-spacing: -0.02em; max-width: 16ch;
+  }
+  .theme-card .red-line { width: 60%; height: 3px; background: var(--c-red); }
+  .theme-card .body { font-size: 14.5px; line-height: 1.55; opacity: 0.85; max-width: 40ch; }
+  .theme-card.dark .red-line { background: var(--c-red-bright); }
+
+  .table { width: 100%; border-collapse: collapse; }
+  .table th, .table td { text-align: left; padding: 13px 0; vertical-align: top; border-bottom: 1px solid var(--hairline); font-size: 14.5px; }
+  .table th { font-family: var(--font-display); font-weight: 700; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-muted); }
+  .table td.chip-cell { width: 60px; }
+  .chip { display: inline-block; width: 36px; height: 36px; border-radius: var(--r-sm); border: 1px solid var(--hairline); }
+</style>
+</head>
+<body>
+<div class="app">
+  <div data-include="sidebar"></div>
+  <main class="main">
+    <header class="page-head">
+      <div class="page-head__crumbs"><span>Foundations</span> / Color</div>
+      <h1 class="page-head__title">Color</h1>
+      <div class="red-band"></div>
+      <p class="page-head__lede">Two colors carry the brand: Three Spheres Red and Charcoal. Everything else supports. Red is the spice, not the meal.</p>
+    </header>
+
+    <section class="section">
+      <div class="section__label"><span class="num">01</span><span>Primary</span></div>
+      <div class="section__body">
+        <div class="swatch-row">
+          <div class="swatch" style="background: var(--c-red);">
+            <span class="swatch__role">Primary · Signature</span>
+            <div>
+              <div class="swatch__name">Three Spheres Red</div>
+              <div class="swatch__hex">#A4060C · rgb 164 6 12 · hsl 358 93 33</div>
+            </div>
+          </div>
+          <div class="swatch" style="background: var(--c-charcoal);">
+            <span class="swatch__role">Primary · Text</span>
+            <div>
+              <div class="swatch__name">Charcoal</div>
+              <div class="swatch__hex">#333333 · rgb 51 51 51 · hsl 0 0 20</div>
+            </div>
+          </div>
+        </div>
+        <div class="note"><strong>Three Spheres Red is the signature.</strong> A deep, confident crimson — not a bright cherry red. In Canva, type <span class="kbd">A4060C</span> into the hex color input. Do not approximate with Canva's preset reds.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">02</span><span>Extended</span></div>
+      <div class="section__body">
+        <div class="ext-grid">
+          <div class="ext" style="background: #8B0509; color: white;"><span>Deep Red</span><span>#8B0509</span></div>
+          <div class="ext" style="background: #A4060C; color: white;"><span>Brand Red ★</span><span>#A4060C</span></div>
+          <div class="ext" style="background: #C20F16; color: white;"><span>Bright Red</span><span>#C20F16</span></div>
+          <div class="ext" style="background: #FFFFFF; color: #333; border-right: 1px solid var(--hairline);"><span>White</span><span>#FFFFFF</span></div>
+          <div class="ext" style="background: #F5F5F5; color: #333;"><span>Off-White</span><span>#F5F5F5</span></div>
+          <div class="ext" style="background: #E0E0E0; color: #333;"><span>Light Gray</span><span>#E0E0E0</span></div>
+          <div class="ext" style="background: #999999; color: white;"><span>Medium Gray</span><span>#999999</span></div>
+          <div class="ext" style="background: #333333; color: white;"><span>Charcoal</span><span>#333333</span></div>
+          <div class="ext" style="background: #1A1A1A; color: white;"><span>Near-Black</span><span>#1A1A1A</span></div>
+        </div>
+        <table class="table">
+          <thead><tr><th></th><th>Role</th><th>Usage</th></tr></thead>
+          <tbody>
+            <tr><td class="chip-cell"><span class="chip" style="background:#8B0509;"></span></td><td>Deep Red</td><td>Hover states, depth, shadows on red.</td></tr>
+            <tr><td class="chip-cell"><span class="chip" style="background:#C20F16;"></span></td><td>Bright Red</td><td>CTAs, gradient endpoints, highlights.</td></tr>
+            <tr><td class="chip-cell"><span class="chip" style="background:#F5F5F5;"></span></td><td>Off-White</td><td>Section backgrounds, cards.</td></tr>
+            <tr><td class="chip-cell"><span class="chip" style="background:#E0E0E0;"></span></td><td>Light Gray</td><td>Borders, dividers, subtle UI.</td></tr>
+            <tr><td class="chip-cell"><span class="chip" style="background:#999999;"></span></td><td>Medium Gray</td><td>Secondary text, captions.</td></tr>
+            <tr><td class="chip-cell"><span class="chip" style="background:#1A1A1A;"></span></td><td>Near-Black</td><td>Dark mode background, cinematic.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">03</span><span>Color ratios</span></div>
+      <div class="section__body">
+        <p class="prose">For any given design, follow this approximate distribution. <strong>The power of the red comes from restraint.</strong></p>
+        <div class="ratio">
+          <div class="a">60% · White / Off-White</div>
+          <div class="b">25% · Charcoal</div>
+          <div class="c">10% · Red</div>
+          <div class="d">5% · Gray</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">04</span><span>Light &amp; dark</span></div>
+      <div class="section__body">
+        <div class="pair">
+          <div class="theme-card light">
+            <span class="label">Light theme · default</span>
+            <div class="h">Making brand stories matter.</div>
+            <div class="red-line"></div>
+            <p class="body">For corporate, web, proposals, rate cards. White or off-white surfaces with charcoal text and red used sparingly.</p>
+          </div>
+          <div class="theme-card dark">
+            <span class="label">Dark theme · cinematic</span>
+            <div class="h">Making brand stories matter.</div>
+            <div class="red-line"></div>
+            <p class="body">For showreels, video-related marketing, premium presentations. Near-black with off-white text. Red shifts to bright (#C20F16) for contrast.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">05</span><span>Status</span></div>
+      <div class="section__body">
+        <table class="table">
+          <thead><tr><th></th><th>Token</th><th>Usage</th></tr></thead>
+          <tbody>
+            <tr><td class="chip-cell"><span class="chip" style="background:#2E7D32;"></span></td><td>--c-success</td><td>Confirmation, "delivered", uploads complete.</td></tr>
+            <tr><td class="chip-cell"><span class="chip" style="background:#B26A00;"></span></td><td>--c-warning</td><td>Pending review, drift.</td></tr>
+            <tr><td class="chip-cell"><span class="chip" style="background:#A4060C;"></span></td><td>--c-danger</td><td>Destructive, errors. Same as brand red.</td></tr>
+            <tr><td class="chip-cell"><span class="chip" style="background:#1F4E79;"></span></td><td>--c-info</td><td>Informational, neutral notice.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="colophon">
+      <span><a href="logo.html">← Logo</a></span>
+      <span>Foundations · Color</span>
+      <span><a href="typography.html">Typography →</a></span>
+    </div>
+  </main>
+</div>
+<script src="assets/include.js"></script>
+<script src="assets/chrome.js"></script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Buttons · Three Spheres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/tokens.css?v=3" />
+<style>
+  /* ===== Three Spheres Buttons ===== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    padding: 13px 22px;
+    border-radius: var(--r-md);
+    border: 1px solid transparent;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background var(--d-quick) var(--e-standard),
+      color var(--d-quick) var(--e-standard),
+      border-color var(--d-quick) var(--e-standard),
+      transform var(--d-quick) var(--e-standard),
+      box-shadow var(--d-quick) var(--e-standard);
+  }
+  .btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn[disabled], .btn[aria-disabled="true"] {
+    opacity: 0.4; pointer-events: none;
+  }
+
+  /* Primary — solid red */
+  .btn--primary {
+    background: var(--c-red);
+    color: var(--c-white);
+    border-color: var(--c-red);
+  }
+  .btn--primary:hover { background: var(--c-red-deep); border-color: var(--c-red-deep); }
+  .btn--primary:active { background: var(--accent-press); }
+
+  /* Secondary — charcoal outline */
+  .btn--secondary {
+    background: transparent;
+    color: var(--fg);
+    border-color: var(--border-strong);
+  }
+  .btn--secondary:hover {
+    border-color: var(--fg);
+    background: var(--bg-sunken);
+  }
+
+  /* Tertiary — text only with underline */
+  .btn--tertiary {
+    padding: 13px 4px;
+    background: transparent;
+    color: var(--fg);
+    border-color: transparent;
+    border-radius: 0;
+  }
+  .btn--tertiary::after {
+    content: "";
+    position: absolute;
+    margin-top: 19px;
+    margin-left: 0;
+    height: 1px; background: var(--c-red);
+    width: calc(100% - 8px);
+    transition: width var(--d-base) var(--e-standard);
+  }
+  .btn--tertiary { position: relative; }
+  .btn--tertiary:hover { color: var(--c-red); }
+
+  /* Ghost / quiet */
+  .btn--ghost {
+    background: transparent;
+    color: var(--fg);
+    border-color: transparent;
+  }
+  .btn--ghost:hover { background: var(--bg-sunken); }
+
+  /* Destructive */
+  .btn--danger {
+    background: transparent;
+    color: var(--c-red);
+    border-color: var(--c-red);
+  }
+  .btn--danger:hover { background: var(--c-red); color: white; }
+
+  /* Inverted (for dark surfaces) */
+  .btn--invert {
+    background: var(--c-white);
+    color: var(--c-charcoal);
+    border-color: var(--c-white);
+  }
+  .btn--invert:hover { background: var(--c-off-white); border-color: var(--c-off-white); }
+
+  /* ----- Sizes ----- */
+  .btn--sm { padding: 9px 14px; font-size: 13px; border-radius: var(--r-sm); }
+  .btn--md { /* default */ }
+  .btn--lg { padding: 16px 26px; font-size: 16px; }
+
+  /* ----- Icon-only ----- */
+  .btn--icon {
+    width: 44px; height: 44px;
+    padding: 0;
+  }
+  .btn--icon.btn--sm { width: 36px; height: 36px; }
+  .btn--icon.btn--lg { width: 52px; height: 52px; }
+  .btn--icon svg { width: 18px; height: 18px; }
+
+  .btn svg { width: 16px; height: 16px; }
+  .btn--lg svg { width: 18px; height: 18px; }
+
+  /* Demo grid */
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--s-3);
+  }
+  .demo--row { gap: var(--s-3); justify-content: flex-start; min-height: 140px; padding: var(--s-8); }
+  .row-label {
+    font-family: var(--font-display); font-weight: 500; font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-faint);
+    margin-bottom: var(--s-2);
+  }
+
+  .anatomy {
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3);
+  }
+  @media (max-width: 720px){ .anatomy { grid-template-columns: 1fr; } }
+  .anatomy__viz {
+    background: var(--bg-sunken); border-radius: var(--r-md);
+    padding: var(--s-12);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .anatomy__line {
+    position: absolute;
+    background: var(--c-red); height: 1px;
+  }
+  .anatomy__caption {
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: 0.06em; color: var(--c-red);
+    background: var(--bg);
+    padding: 2px 6px;
+    border-radius: var(--r-xs);
+  }
+
+  .table { width: 100%; border-collapse: collapse; }
+  .table th, .table td { text-align: left; padding: 12px 0; vertical-align: top; border-bottom: 1px solid var(--hairline); font-size: 14px; }
+  .table th { font-family: var(--font-display); font-weight: 700; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-muted); }
+  .table td.k { font-family: var(--font-display); font-weight: 700; font-size: 15px; padding-right: var(--s-6); width: 24%; }
+  .table td.v { color: var(--fg-muted); }
+  .table td.t { font-family: var(--font-mono); font-size: 12px; color: var(--fg-muted); width: 18%; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div data-include="sidebar"></div>
+  <main class="main">
+    <header class="page-head">
+      <div class="page-head__crumbs"><span>Components</span> / Buttons</div>
+      <h1 class="page-head__title">Buttons</h1>
+      <div class="red-band"></div>
+      <p class="page-head__lede">One primary action per surface. Secondary actions stay outlined and quiet. The red is the spice — never let two reds compete on the same screen.</p>
+    </header>
+
+    <section class="section">
+      <div class="section__label"><span class="num">01</span><span>Hierarchy</span></div>
+      <div class="section__body">
+        <div>
+          <div class="row-label">Primary · One per surface</div>
+          <div class="demo demo--row">
+            <button class="btn btn--primary">Book a call</button>
+            <button class="btn btn--primary">Send brief
+              <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="btn btn--primary" disabled>Disabled</button>
+          </div>
+        </div>
+        <div>
+          <div class="row-label">Secondary · Outline, charcoal</div>
+          <div class="demo demo--row">
+            <button class="btn btn--secondary">View showreel</button>
+            <button class="btn btn--secondary">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M5 3l8 5-8 5V3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="currentColor"/></svg>
+              Watch
+            </button>
+            <button class="btn btn--secondary" disabled>Disabled</button>
+          </div>
+        </div>
+        <div>
+          <div class="row-label">Tertiary · Inline link with red rule</div>
+          <div class="demo demo--row">
+            <button class="btn btn--tertiary">Read the case study</button>
+            <button class="btn btn--tertiary">See full pricing</button>
+          </div>
+        </div>
+        <div>
+          <div class="row-label">Ghost · Quiet utility</div>
+          <div class="demo demo--row">
+            <button class="btn btn--ghost">Cancel</button>
+            <button class="btn btn--ghost">Save draft</button>
+          </div>
+        </div>
+        <div>
+          <div class="row-label">Danger · Destructive only</div>
+          <div class="demo demo--row">
+            <button class="btn btn--danger">Delete project</button>
+          </div>
+        </div>
+        <div>
+          <div class="row-label">Inverted · For dark / red surfaces</div>
+          <div class="demo demo--row demo--dark">
+            <button class="btn btn--invert">Get in touch</button>
+            <button class="btn btn--secondary" style="color: white; border-color: rgba(255,255,255,0.6);">Watch reel</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">02</span><span>Sizes</span></div>
+      <div class="section__body">
+        <div class="demo demo--row" style="align-items: baseline;">
+          <button class="btn btn--primary btn--sm">Small · sm</button>
+          <button class="btn btn--primary btn--md">Medium · md</button>
+          <button class="btn btn--primary btn--lg">Large · lg</button>
+        </div>
+        <table class="table">
+          <thead><tr><th>Size</th><th>Token</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td class="k">sm</td><td class="t">36 / 13</td><td class="v">Tables, dense panels, secondary CTAs in compact UI.</td></tr>
+            <tr><td class="k">md (default)</td><td class="t">44 / 15</td><td class="v">Default for forms, cards, page-level actions.</td></tr>
+            <tr><td class="k">lg</td><td class="t">52 / 16</td><td class="v">Hero CTAs, marketing pages, single-action moments.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">03</span><span>Icon buttons</span></div>
+      <div class="section__body">
+        <div class="demo demo--row">
+          <button class="btn btn--icon btn--secondary btn--sm" aria-label="Play">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M5 3l8 5-8 5V3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="currentColor"/></svg>
+          </button>
+          <button class="btn btn--icon btn--secondary" aria-label="Play">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M5 3l8 5-8 5V3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="currentColor"/></svg>
+          </button>
+          <button class="btn btn--icon btn--primary btn--lg" aria-label="Play">
+            <svg viewBox="0 0 16 16" fill="none"><path d="M5 3l8 5-8 5V3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill="currentColor"/></svg>
+          </button>
+          <button class="btn btn--icon btn--ghost" aria-label="More">
+            <svg viewBox="0 0 16 16" fill="none"><circle cx="3" cy="8" r="1.3" fill="currentColor"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="13" cy="8" r="1.3" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">04</span><span>Anatomy</span></div>
+      <div class="section__body">
+        <div class="anatomy">
+          <div class="anatomy__viz">
+            <button class="btn btn--primary btn--lg">Send brief
+              <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div>
+            <table class="table">
+              <thead><tr><th>Property</th><th>Token</th><th>Value</th></tr></thead>
+              <tbody>
+                <tr><td class="k">Padding (md)</td><td class="t">--s-3 / --s-6</td><td class="v">13px vertical · 22px horizontal</td></tr>
+                <tr><td class="k">Radius</td><td class="t">--r-md</td><td class="v">6px</td></tr>
+                <tr><td class="k">Type</td><td class="t">DM Sans 500</td><td class="v">15px / +0.01em</td></tr>
+                <tr><td class="k">Icon</td><td class="t">16×16</td><td class="v">8px gap from label</td></tr>
+                <tr><td class="k">Hover transition</td><td class="t">--d-quick</td><td class="v">120ms · standard</td></tr>
+                <tr><td class="k">Focus ring</td><td class="t">3px</td><td class="v">var(--focus-ring) outset</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">05</span><span>Rules</span></div>
+      <div class="section__body">
+        <div class="note"><strong>One primary per view.</strong> If the screen needs two equally important actions, ask whether one should be a Tertiary instead.</div>
+        <div class="note"><strong>Never two reds.</strong> Don't pair the primary button with a red badge or red headline within the same composition. Red is for the moment of decision.</div>
+        <div class="note"><strong>Verbs, not labels.</strong> "Send brief," "Book a call," "View showreel." Avoid "Submit," "OK," "Click here."</div>
+      </div>
+    </section>
+
+    <div class="colophon">
+      <span><a href="motion.html">← Motion</a></span>
+      <span>Components · Buttons</span>
+      <span><a href="inputs.html">Form inputs →</a></span>
+    </div>
+  </main>
+</div>
+<script src="assets/include.js"></script>
+<script src="assets/chrome.js"></script>
+</body>
+</html>

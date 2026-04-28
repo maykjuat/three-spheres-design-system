@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cards · Three Spheres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/tokens.css?v=3" />
+<style>
+  /* ===== Generic card ===== */
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    padding: var(--s-6);
+    display: flex; flex-direction: column; gap: var(--s-3);
+    transition: border-color var(--d-base) var(--e-standard), transform var(--d-base) var(--e-standard), box-shadow var(--d-base) var(--e-standard);
+  }
+  .card--hover:hover {
+    border-color: var(--fg);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .card__eyebrow {
+    font-family: var(--font-display); font-weight: 500; font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-muted);
+  }
+  .card__title {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: 22px; line-height: 1.2; letter-spacing: -0.012em;
+    margin: 0;
+  }
+  .card__body { color: var(--fg-muted); font-size: 14.5px; line-height: 1.55; margin: 0; }
+  .card__foot {
+    margin-top: auto;
+    padding-top: var(--s-3);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-mono); font-size: 11px; color: var(--fg-faint);
+    letter-spacing: 0.06em;
+  }
+  .card__band { width: 36px; height: 2px; background: var(--c-red); }
+
+  /* ===== Project card (case study) ===== */
+  .project {
+    background: var(--bg);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform var(--d-base) var(--e-standard);
+  }
+  .project:hover { transform: translateY(-2px); }
+  .project:hover .project__cover .play { background: var(--c-red); border-color: var(--c-red); color: white; }
+  .project__cover {
+    aspect-ratio: 16 / 9;
+    background: var(--c-near-black);
+    position: relative;
+    overflow: hidden;
+  }
+  .project__cover-img {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    background-image:
+      linear-gradient(135deg, rgba(26,26,26,0.4), rgba(26,26,26,0.7)),
+      repeating-linear-gradient(45deg, #2a2a2a 0 6px, #1a1a1a 6px 12px);
+  }
+  .project__cover .play {
+    position: absolute; left: 18px; bottom: 18px;
+    width: 44px; height: 44px; border-radius: 999px;
+    background: rgba(255,255,255,0.92); color: var(--c-charcoal);
+    border: 1px solid rgba(255,255,255,0.92);
+    display: grid; place-items: center;
+    transition: all var(--d-base) var(--e-standard);
+  }
+  .project__cover .duration {
+    position: absolute; right: 14px; top: 14px;
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em;
+    background: rgba(0,0,0,0.55); color: white;
+    padding: 4px 8px; border-radius: var(--r-xs);
+  }
+  .project__body { padding: var(--s-5) var(--s-6) var(--s-6); display: flex; flex-direction: column; gap: 8px; }
+  .project__client { font-family: var(--font-mono); font-size: 11px; color: var(--c-red); letter-spacing: 0.1em; text-transform: uppercase; }
+  .project__title { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.15; letter-spacing: -0.012em; margin: 0; }
+  .project__meta { font-size: 13px; color: var(--fg-muted); margin-top: 4px; }
+
+  /* ===== Service / pricing card ===== */
+  .service {
+    background: var(--bg);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    padding: var(--s-8);
+    display: flex; flex-direction: column; gap: var(--s-4);
+    position: relative;
+  }
+  .service--featured {
+    background: var(--c-near-black);
+    color: var(--c-off-white);
+    border-color: var(--c-near-black);
+  }
+  .service--featured .service__num,
+  .service--featured .service__price-value { color: white; }
+  .service--featured .service__list li { color: rgba(255,255,255,0.85); border-color: rgba(255,255,255,0.12); }
+  .service--featured .service__pillar-band { background: var(--c-red-bright); }
+  .service__num { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--c-red); }
+  .service__pillar-band { width: 60px; height: 3px; background: var(--c-red); }
+  .service__title { font-family: var(--font-display); font-weight: 900; font-size: 28px; line-height: 1.1; letter-spacing: -0.018em; margin: 0; }
+  .service__sub { color: var(--fg-muted); font-size: 14.5px; line-height: 1.55; margin: 0; }
+  .service--featured .service__sub { color: rgba(255,255,255,0.75); }
+  .service__price {
+    display: flex; align-items: baseline; gap: 6px;
+    margin: var(--s-3) 0 0;
+    font-family: var(--font-mono); font-size: 12px; color: var(--fg-muted);
+  }
+  .service--featured .service__price { color: rgba(255,255,255,0.6); }
+  .service__price-value {
+    font-family: var(--font-display); font-weight: 700; font-size: 32px; letter-spacing: -0.015em;
+    color: var(--fg);
+  }
+  .service__list { list-style: none; padding: 0; margin: var(--s-3) 0 0; display: flex; flex-direction: column; }
+  .service__list li {
+    padding: 10px 0;
+    border-top: 1px solid var(--hairline);
+    font-size: 14px; color: var(--fg);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .service__list li::before {
+    content: ""; width: 14px; height: 14px; flex-shrink: 0;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'><path d='M3 7l3 3 5-6' stroke='%23A4060C' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>") no-repeat center;
+  }
+  .service--featured .service__list li::before {
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'><path d='M3 7l3 3 5-6' stroke='%23C20F16' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>") no-repeat center;
+  }
+  .service__cta {
+    margin-top: auto;
+    padding-top: var(--s-4);
+  }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--font-body); font-weight: 500; font-size: 14.5px; padding: 11px 20px; border-radius: var(--r-md); border: 1px solid transparent; cursor: pointer; transition: all var(--d-quick); }
+  .btn--primary { background: var(--c-red); color: white; border-color: var(--c-red); }
+  .btn--primary:hover { background: var(--c-red-deep); }
+  .btn--secondary { background: transparent; color: var(--fg); border-color: var(--border-strong); }
+  .btn--secondary:hover { border-color: var(--fg); }
+  .btn--invert { background: white; color: var(--c-charcoal); border-color: white; }
+
+  /* ===== Stat card ===== */
+  .stat {
+    background: var(--bg);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    padding: var(--s-6);
+    display: flex; flex-direction: column; gap: var(--s-2);
+  }
+  .stat__num {
+    font-family: var(--font-display); font-weight: 900;
+    font-size: 56px; line-height: 1; letter-spacing: -0.03em;
+    color: var(--c-red);
+  }
+  .stat__band { width: 40px; height: 2px; background: var(--c-red); }
+  .stat__label {
+    font-family: var(--font-display); font-weight: 500; font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-muted);
+  }
+  .stat__sub { font-size: 14px; color: var(--fg); line-height: 1.5; margin-top: 4px; }
+
+  /* ===== Quote card ===== */
+  .quote {
+    background: var(--bg-sunken);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    padding: var(--s-10);
+    display: flex; flex-direction: column; gap: var(--s-5);
+  }
+  .quote__mark {
+    font-family: var(--font-display); font-weight: 900;
+    font-size: 64px; line-height: 0.6; color: var(--c-red);
+  }
+  .quote__text {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: 24px; line-height: 1.3; letter-spacing: -0.012em;
+    color: var(--fg);
+    margin: 0; max-width: 38ch;
+  }
+  .quote__attr {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: var(--s-4);
+  }
+  .quote__avatar {
+    width: 40px; height: 40px; border-radius: 999px;
+    background: var(--bg-muted);
+    display: grid; place-items: center;
+    font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--fg);
+  }
+  .quote__name { font-family: var(--font-body); font-weight: 500; font-size: 14px; color: var(--fg); }
+  .quote__role { font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-4); }
+  @media (max-width: 820px){ .grid-3 { grid-template-columns: 1fr; } .grid-2 { grid-template-columns: 1fr; } }
+
+  .row-label {
+    font-family: var(--font-display); font-weight: 500; font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-faint);
+    margin-bottom: var(--s-3);
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div data-include="sidebar"></div>
+  <main class="main">
+    <header class="page-head">
+      <div class="page-head__crumbs"><span>Components</span> / Cards</div>
+      <h1 class="page-head__title">Cards</h1>
+      <div class="red-band"></div>
+      <p class="page-head__lede">Hairlines, not shadows. Every card earns its border. Cards are surfaces for content — never decoration.</p>
+    </header>
+
+    <section class="section">
+      <div class="section__label"><span class="num">01</span><span>Generic card</span></div>
+      <div class="section__body">
+        <div class="grid-3">
+          <article class="card card--hover">
+            <span class="card__eyebrow">Vol. 04 · Spring 2026</span>
+            <span class="card__band"></span>
+            <h3 class="card__title">Why "What should they feel?" is the only brief that matters.</h3>
+            <p class="card__body">A working note from our editor about briefs, audiences, and the moment a film stops being a sequence and becomes a story.</p>
+            <div class="card__foot">
+              <span>JOURNAL · 06 MIN</span>
+              <span>→</span>
+            </div>
+          </article>
+          <article class="card card--hover">
+            <span class="card__eyebrow">Vol. 04 · Spring 2026</span>
+            <span class="card__band"></span>
+            <h3 class="card__title">A retainer that doesn't waste your retainer.</h3>
+            <p class="card__body">How we structure ongoing partnerships so they pay for themselves in the third month, not the twelfth.</p>
+            <div class="card__foot">
+              <span>JOURNAL · 04 MIN</span>
+              <span>→</span>
+            </div>
+          </article>
+          <article class="card card--hover">
+            <span class="card__eyebrow">Vol. 03 · Winter 2025</span>
+            <span class="card__band"></span>
+            <h3 class="card__title">Two reds. One screen. Pick one.</h3>
+            <p class="card__body">A short note on visual hierarchy, why the brand red is rare on purpose, and the rule we never break.</p>
+            <div class="card__foot">
+              <span>JOURNAL · 03 MIN</span>
+              <span>→</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">02</span><span>Project · case study</span></div>
+      <div class="section__body">
+        <div class="grid-2">
+          <article class="project">
+            <div class="project__cover">
+              <div class="project__cover-img"></div>
+              <span class="duration">02:48</span>
+              <button class="play" aria-label="Play">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M5 3l8 5-8 5V3z" /></svg>
+              </button>
+            </div>
+            <div class="project__body">
+              <span class="project__client">ALLIANZ · INTERNAL COMMS</span>
+              <h3 class="project__title">A Year of Listening — 2025 Wrap</h3>
+              <span class="project__meta">CEO message · 4 languages · 12 territories</span>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project__cover">
+              <div class="project__cover-img" style="background-image: linear-gradient(135deg, rgba(164,6,12,0.3), rgba(26,26,26,0.7)), repeating-linear-gradient(60deg, #3a1a1a 0 8px, #1a1a1a 8px 16px);"></div>
+              <span class="duration">06:12</span>
+              <button class="play" aria-label="Play">
+                <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M5 3l8 5-8 5V3z" /></svg>
+              </button>
+            </div>
+            <div class="project__body">
+              <span class="project__client">SIEMENS HEALTHINEERS · BRAND</span>
+              <h3 class="project__title">The Quiet Floor — radiology documentary</h3>
+              <span class="project__meta">Brand film · 3 hospitals · 18 interviews</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">03</span><span>Service / pricing</span></div>
+      <div class="section__body">
+        <div class="grid-3">
+          <article class="service">
+            <span class="service__num">PILLAR · 01</span>
+            <span class="service__pillar-band"></span>
+            <h3 class="service__title">Editing</h3>
+            <p class="service__sub">Your footage, in the right hands. Long edit, short cuts, captions, finishing.</p>
+            <div class="service__price"><span class="service__price-value">€2,400</span><span>/ project, from</span></div>
+            <ul class="service__list">
+              <li>Rough cut + 2 revisions</li>
+              <li>Color &amp; sound finishing</li>
+              <li>Captions in 2 languages</li>
+              <li>Three aspect ratios</li>
+            </ul>
+            <div class="service__cta"><button class="btn btn--secondary">Start a project</button></div>
+          </article>
+
+          <article class="service service--featured">
+            <span class="service__num">PILLAR · 02</span>
+            <span class="service__pillar-band"></span>
+            <h3 class="service__title">Production</h3>
+            <p class="service__sub">We bring the cameras, the crew, and the calm. One day shoots to multi-week documentaries.</p>
+            <div class="service__price"><span class="service__price-value">€6,800</span><span>/ shoot day, from</span></div>
+            <ul class="service__list">
+              <li>Director + DP + sound</li>
+              <li>Camera, lights, lavs, sliders</li>
+              <li>Pre-production + scouting</li>
+              <li>Footage + rough cut included</li>
+            </ul>
+            <div class="service__cta"><button class="btn btn--invert">Book a call</button></div>
+          </article>
+
+          <article class="service">
+            <span class="service__num">PILLAR · 03</span>
+            <span class="service__pillar-band"></span>
+            <h3 class="service__title">Concept</h3>
+            <p class="service__sub">Before we shoot, we listen. Script, treatment, storyboard — and the three-question test.</p>
+            <div class="service__price"><span class="service__price-value">€1,600</span><span>/ phase</span></div>
+            <ul class="service__list">
+              <li>Stakeholder interviews</li>
+              <li>Treatment + script draft</li>
+              <li>Visual mood + references</li>
+              <li>Production-ready brief</li>
+            </ul>
+            <div class="service__cta"><button class="btn btn--secondary">Start a brief</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">04</span><span>Stat</span></div>
+      <div class="section__body">
+        <div class="grid-3">
+          <div class="stat">
+            <span class="stat__num">10</span>
+            <span class="stat__band"></span>
+            <span class="stat__label">Working days</span>
+            <span class="stat__sub">Average turnaround on a standard editing project, footage delivered to final cut.</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">94<span style="font-size: 32px;">%</span></span>
+            <span class="stat__band"></span>
+            <span class="stat__label">Returning clients</span>
+            <span class="stat__sub">Of clients commission a second project within twelve months.</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">312</span>
+            <span class="stat__band"></span>
+            <span class="stat__label">Films delivered</span>
+            <span class="stat__sub">Across 47 brands and 11 industries since 2017.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">05</span><span>Quote</span></div>
+      <div class="section__body">
+        <div class="quote">
+          <span class="quote__mark">"</span>
+          <p class="quote__text">They asked the three questions on day one. Six weeks later, we had a film that finally said what we'd been trying to say for two years.</p>
+          <div class="quote__attr">
+            <span class="quote__avatar">MH</span>
+            <div>
+              <div class="quote__name">Margarete Helms</div>
+              <div class="quote__role">Head of Internal Comms · Allianz</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="colophon">
+      <span><a href="tabs.html">← Tabs</a></span>
+      <span>Components · Cards</span>
+      <span><a href="badges.html">Badges →</a></span>
+    </div>
+  </main>
+</div>
+<script src="assets/include.js"></script>
+<script src="assets/chrome.js"></script>
+</body>
+</html>

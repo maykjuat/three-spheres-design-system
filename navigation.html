@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Navigation · Three Spheres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/tokens.css?v=3" />
+<style>
+  /* ===== Top nav (marketing site) ===== */
+  .topnav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 28px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .topnav__brand img { height: 28px; width: auto; display: block; }
+  .topnav__links {
+    display: flex; align-items: center; gap: 28px;
+    font-family: var(--font-body); font-weight: 500; font-size: 14.5px;
+  }
+  .topnav__link {
+    color: var(--fg);
+    position: relative;
+    padding: 4px 0;
+    transition: color var(--d-quick) var(--e-standard);
+  }
+  .topnav__link:hover { color: var(--c-red); }
+  .topnav__link[aria-current="page"] { color: var(--c-red); }
+  .topnav__link[aria-current="page"]::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -22px;
+    height: 2px; background: var(--c-red);
+  }
+  .topnav__cta {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 16px; background: var(--c-red); color: white;
+    border-radius: var(--r-md); font-weight: 500; font-size: 14px;
+    transition: background var(--d-quick);
+  }
+  .topnav__cta:hover { background: var(--c-red-deep); }
+
+  .topnav--dark { background: var(--c-near-black); border-bottom-color: rgba(255,255,255,0.1); }
+  .topnav--dark .topnav__link { color: var(--c-off-white); }
+  .topnav--dark .topnav__link:hover { color: var(--c-red-bright); }
+
+  /* ===== Sidebar nav (docs / app) ===== */
+  .docnav {
+    width: 260px; padding: var(--s-6);
+    border-right: 1px solid var(--hairline);
+    display: flex; flex-direction: column; gap: var(--s-5);
+    background: var(--bg);
+    min-height: 460px;
+  }
+  .docnav__section {
+    font-family: var(--font-display); font-weight: 500; font-size: 10.5px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-faint);
+    padding: 0 12px; margin-bottom: 4px;
+  }
+  .docnav__group { display: flex; flex-direction: column; gap: 1px; }
+  .docnav__link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 12px; border-radius: var(--r-sm);
+    color: var(--fg-muted); font-size: 14px;
+    transition: background var(--d-quick), color var(--d-quick);
+  }
+  .docnav__link:hover { color: var(--fg); background: var(--bg-sunken); }
+  .docnav__link[aria-current="page"] { color: var(--fg); background: var(--bg-sunken); font-weight: 500; }
+  .docnav__link[aria-current="page"]::after { content: ""; width: 18px; height: 2px; background: var(--c-red); }
+
+  /* ===== Breadcrumbs ===== */
+  .crumbs {
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--font-body); font-size: 13px; color: var(--fg-muted);
+  }
+  .crumbs a { color: var(--fg-muted); transition: color var(--d-quick); }
+  .crumbs a:hover { color: var(--c-red); }
+  .crumbs .sep { color: var(--fg-faint); }
+  .crumbs .last { color: var(--fg); }
+
+  /* ===== Pagination ===== */
+  .pager {
+    display: flex; gap: 4px;
+    font-family: var(--font-mono); font-size: 13px;
+  }
+  .pager__btn {
+    min-width: 36px; height: 36px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid transparent;
+    border-radius: var(--r-sm);
+    color: var(--fg-muted);
+    transition: all var(--d-quick);
+    padding: 0 10px;
+  }
+  .pager__btn:hover { border-color: var(--border-strong); color: var(--fg); }
+  .pager__btn[aria-current="page"] {
+    background: var(--c-red); color: white; border-color: var(--c-red);
+  }
+  .pager__btn:disabled { opacity: 0.4; pointer-events: none; }
+
+  /* ===== Footer ===== */
+  .footer {
+    background: var(--c-near-black); color: var(--c-off-white);
+    padding: var(--s-12);
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: var(--s-8);
+  }
+  @media (max-width: 720px){ .footer { grid-template-columns: 1fr 1fr; } }
+  .footer__brand img { height: 32px; }
+  .footer__tag {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: 22px; letter-spacing: -0.012em; line-height: 1.2;
+    margin: var(--s-4) 0 var(--s-3); max-width: 22ch;
+  }
+  .footer__tag-band { width: 60px; height: 2px; background: var(--c-red); margin-bottom: var(--s-4); }
+  .footer__sub { color: rgba(255,255,255,0.6); font-size: 13.5px; line-height: 1.5; max-width: 32ch; }
+  .footer__col h4 {
+    font-family: var(--font-display); font-weight: 500; font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5);
+    margin: 0 0 var(--s-4);
+  }
+  .footer__col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .footer__col a { color: rgba(255,255,255,0.85); font-size: 14px; transition: color var(--d-quick); }
+  .footer__col a:hover { color: var(--c-red-bright); }
+
+  .demo--frame {
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--hairline);
+    background: var(--bg);
+    min-height: auto;
+    display: block;
+    align-items: stretch;
+  }
+  .demo--frame > .topnav, .demo--frame > .footer { border-radius: 0; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div data-include="sidebar"></div>
+  <main class="main">
+    <header class="page-head">
+      <div class="page-head__crumbs"><span>Components</span> / Navigation</div>
+      <h1 class="page-head__title">Navigation</h1>
+      <div class="red-band"></div>
+      <p class="page-head__lede">Navigation should never compete with the work. Quiet links, generous spacing, and one moment of red — the active state.</p>
+    </header>
+
+    <section class="section">
+      <div class="section__label"><span class="num">01</span><span>Top nav</span></div>
+      <div class="section__body">
+        <div class="demo demo--frame">
+          <nav class="topnav">
+            <a class="topnav__brand" href="#"><img src="assets/logo/horizontal-color.png" alt="Three Spheres" /></a>
+            <div class="topnav__links">
+              <a class="topnav__link" href="#">Work</a>
+              <a class="topnav__link" href="#" aria-current="page">Services</a>
+              <a class="topnav__link" href="#">About</a>
+              <a class="topnav__link" href="#">Journal</a>
+              <a class="topnav__cta" href="#">Get in touch</a>
+            </div>
+          </nav>
+        </div>
+
+        <div class="demo demo--frame">
+          <nav class="topnav topnav--dark">
+            <a class="topnav__brand" href="#"><img src="assets/logo/horizontal-color.png" alt="Three Spheres" style="filter: brightness(0) invert(1);" /></a>
+            <div class="topnav__links">
+              <a class="topnav__link" href="#">Work</a>
+              <a class="topnav__link" href="#">Services</a>
+              <a class="topnav__link" href="#" aria-current="page">About</a>
+              <a class="topnav__link" href="#">Journal</a>
+              <a class="topnav__cta" href="#">Get in touch</a>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">02</span><span>Doc / app sidebar</span></div>
+      <div class="section__body">
+        <div class="demo demo--frame">
+          <nav class="docnav">
+            <div>
+              <div class="docnav__section">Overview</div>
+              <div class="docnav__group">
+                <a class="docnav__link" href="#" aria-current="page">Welcome</a>
+                <a class="docnav__link" href="#">Principles</a>
+                <a class="docnav__link" href="#">Brand &amp; Voice</a>
+              </div>
+            </div>
+            <div>
+              <div class="docnav__section">Foundations</div>
+              <div class="docnav__group">
+                <a class="docnav__link" href="#">Color</a>
+                <a class="docnav__link" href="#">Typography</a>
+                <a class="docnav__link" href="#">Motion</a>
+              </div>
+            </div>
+            <div>
+              <div class="docnav__section">Components</div>
+              <div class="docnav__group">
+                <a class="docnav__link" href="#">Buttons</a>
+                <a class="docnav__link" href="#">Form inputs</a>
+                <a class="docnav__link" href="#">Tabs</a>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">03</span><span>Breadcrumbs</span></div>
+      <div class="section__body">
+        <div class="demo demo--row" style="justify-content: flex-start;">
+          <nav class="crumbs">
+            <a href="#">Home</a>
+            <span class="sep">/</span>
+            <a href="#">Work</a>
+            <span class="sep">/</span>
+            <a href="#">Allianz</a>
+            <span class="sep">/</span>
+            <span class="last">A Year of Listening</span>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">04</span><span>Pagination</span></div>
+      <div class="section__body">
+        <div class="demo demo--row" style="justify-content: flex-start;">
+          <nav class="pager">
+            <button class="pager__btn">←</button>
+            <button class="pager__btn">1</button>
+            <button class="pager__btn" aria-current="page">2</button>
+            <button class="pager__btn">3</button>
+            <button class="pager__btn">4</button>
+            <button class="pager__btn">…</button>
+            <button class="pager__btn">12</button>
+            <button class="pager__btn">→</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">05</span><span>Footer</span></div>
+      <div class="section__body">
+        <div class="demo demo--frame">
+          <footer class="footer">
+            <div>
+              <a class="footer__brand" href="#"><img src="assets/logo/horizontal-color.png" alt="Three Spheres" style="filter: brightness(0) invert(1);" /></a>
+              <div class="footer__tag-band"></div>
+              <div class="footer__tag">Making brand stories matter.</div>
+              <p class="footer__sub">A video production agency for corporate communicators. Editing, shoots, and concept development — modular, dependable, on brief.</p>
+            </div>
+            <div class="footer__col">
+              <h4>Services</h4>
+              <ul>
+                <li><a href="#">Video editing</a></li>
+                <li><a href="#">Production shoots</a></li>
+                <li><a href="#">Concept development</a></li>
+              </ul>
+            </div>
+            <div class="footer__col">
+              <h4>Studio</h4>
+              <ul>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Work</a></li>
+                <li><a href="#">Journal</a></li>
+              </ul>
+            </div>
+            <div class="footer__col">
+              <h4>Contact</h4>
+              <ul>
+                <li><a href="mailto:hello@threespheres.net">hello@threespheres.net</a></li>
+                <li><a href="https://www.threespheres.net">threespheres.net</a></li>
+                <li><a href="https://instagram.com/threespheresph">@threespheresph</a></li>
+                <li><a href="https://facebook.com/threespheresph">@threespheresph</a></li>
+              </ul>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </section>
+
+    <div class="colophon">
+      <span><a href="inputs.html">← Form inputs</a></span>
+      <span>Components · Navigation</span>
+      <span><a href="tabs.html">Tabs →</a></span>
+    </div>
+  </main>
+</div>
+<script src="assets/include.js"></script>
+<script src="assets/chrome.js"></script>
+</body>
+</html>

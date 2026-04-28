@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Form inputs · Three Spheres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/tokens.css?v=3" />
+<style>
+  /* ===== Form fields ===== */
+  .field {
+    display: flex; flex-direction: column; gap: 6px;
+    width: 100%;
+  }
+  .field__label {
+    font-family: var(--font-body); font-weight: 500; font-size: 13px;
+    color: var(--fg);
+  }
+  .field__label .req { color: var(--c-red); margin-left: 2px; }
+  .field__hint {
+    font-family: var(--font-body); font-size: 12.5px;
+    color: var(--fg-muted); line-height: 1.45;
+  }
+  .field__error {
+    font-family: var(--font-body); font-size: 12.5px;
+    color: var(--c-red); display: flex; align-items: center; gap: 6px;
+  }
+  .field__error::before { content: ""; width: 4px; height: 4px; background: var(--c-red); border-radius: 999px; }
+
+  .input, .select, .textarea {
+    font-family: var(--font-body); font-size: 15px;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-md);
+    padding: 11px 14px;
+    line-height: 1.4;
+    transition: border-color var(--d-quick) var(--e-standard), box-shadow var(--d-quick) var(--e-standard), background var(--d-quick) var(--e-standard);
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .input::placeholder, .textarea::placeholder { color: var(--fg-faint); }
+  .input:hover, .textarea:hover, .select:hover { border-color: var(--fg); }
+  .input:focus, .textarea:focus, .select:focus {
+    outline: none;
+    border-color: var(--c-red);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+  .input[disabled], .textarea[disabled], .select[disabled] {
+    background: var(--bg-sunken); color: var(--fg-faint); cursor: not-allowed;
+  }
+  .input[aria-invalid="true"], .textarea[aria-invalid="true"], .select[aria-invalid="true"] {
+    border-color: var(--c-red);
+  }
+
+  .textarea { min-height: 120px; resize: vertical; line-height: 1.55; }
+
+  .select {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M3 4.5l3 3 3-3' stroke='%23999999' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+
+  .input-group {
+    display: flex; align-items: stretch;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-md);
+    background: var(--bg);
+    transition: border-color var(--d-quick), box-shadow var(--d-quick);
+  }
+  .input-group:focus-within { border-color: var(--c-red); box-shadow: 0 0 0 3px var(--focus-ring); }
+  .input-group__addon {
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 12px;
+    color: var(--fg-muted);
+    font-family: var(--font-mono); font-size: 13px;
+    background: var(--bg-sunken);
+    border-right: 1px solid var(--border-strong);
+  }
+  .input-group__addon:last-child { border-right: 0; border-left: 1px solid var(--border-strong); }
+  .input-group .input {
+    border: 0;
+    border-radius: 0;
+  }
+  .input-group .input:focus { box-shadow: none; }
+
+  /* Checkbox */
+  .check {
+    display: inline-flex; align-items: flex-start; gap: 10px;
+    cursor: pointer; user-select: none;
+  }
+  .check input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .check__box {
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--r-xs);
+    background: var(--bg);
+    flex-shrink: 0;
+    transition: border-color var(--d-quick), background var(--d-quick);
+    display: grid; place-items: center;
+    margin-top: 1px;
+  }
+  .check__box::after {
+    content: "";
+    width: 10px; height: 10px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M2 5.5l2 2 4-5' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>") no-repeat center;
+    opacity: 0;
+    transition: opacity var(--d-quick) var(--e-standard);
+  }
+  .check input:checked + .check__box {
+    background: var(--c-red); border-color: var(--c-red);
+  }
+  .check input:checked + .check__box::after { opacity: 1; }
+  .check input:focus-visible + .check__box { box-shadow: 0 0 0 3px var(--focus-ring); }
+  .check__label { font-size: 14.5px; line-height: 1.4; color: var(--fg); }
+
+  /* Radio */
+  .radio { display: inline-flex; align-items: flex-start; gap: 10px; cursor: pointer; user-select: none; }
+  .radio input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .radio__dot {
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--bg);
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: grid; place-items: center;
+    transition: border-color var(--d-quick);
+  }
+  .radio__dot::after {
+    content: "";
+    width: 8px; height: 8px;
+    background: var(--c-red);
+    border-radius: 999px;
+    transform: scale(0);
+    transition: transform var(--d-quick) var(--e-standard);
+  }
+  .radio input:checked + .radio__dot { border-color: var(--c-red); }
+  .radio input:checked + .radio__dot::after { transform: scale(1); }
+  .radio input:focus-visible + .radio__dot { box-shadow: 0 0 0 3px var(--focus-ring); }
+  .radio__label { font-size: 14.5px; line-height: 1.4; }
+
+  /* Switch */
+  .switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+  .switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .switch__track {
+    width: 38px; height: 22px; border-radius: 999px;
+    background: var(--border-strong);
+    position: relative;
+    transition: background var(--d-base) var(--e-standard);
+  }
+  .switch__track::after {
+    content: ""; position: absolute; top: 2px; left: 2px;
+    width: 18px; height: 18px; border-radius: 999px;
+    background: white; box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    transition: transform var(--d-base) var(--e-spring);
+  }
+  .switch input:checked + .switch__track { background: var(--c-red); }
+  .switch input:checked + .switch__track::after { transform: translateX(16px); }
+  .switch input:focus-visible + .switch__track { box-shadow: 0 0 0 3px var(--focus-ring); }
+  .switch__label { font-size: 14.5px; }
+
+  /* Form layout */
+  .form {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: var(--s-5) var(--s-5);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    padding: var(--s-8);
+    background: var(--bg);
+  }
+  .form .field--full { grid-column: 1 / -1; }
+  @media (max-width: 720px){ .form { grid-template-columns: 1fr; } }
+  .form-actions {
+    grid-column: 1 / -1;
+    display: flex; justify-content: flex-end; gap: var(--s-3);
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--hairline);
+  }
+
+  /* Buttons (subset reused) */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--font-body); font-weight: 500; font-size: 15px; padding: 13px 22px; border-radius: var(--r-md); border: 1px solid transparent; cursor: pointer; transition: background var(--d-quick), color var(--d-quick), border-color var(--d-quick); }
+  .btn--primary { background: var(--c-red); color: white; border-color: var(--c-red); }
+  .btn--primary:hover { background: var(--c-red-deep); }
+  .btn--ghost { color: var(--fg); }
+  .btn--ghost:hover { background: var(--bg-sunken); }
+
+  .row-label { font-family: var(--font-display); font-weight: 500; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-faint); margin-bottom: var(--s-2); }
+  .demo--clean { background: var(--bg); padding: var(--s-6); }
+  .demo--clean.demo--row { padding: var(--s-6); }
+  .control-row { display: flex; flex-wrap: wrap; gap: var(--s-6); }
+</style>
+</head>
+<body>
+<div class="app">
+  <div data-include="sidebar"></div>
+  <main class="main">
+    <header class="page-head">
+      <div class="page-head__crumbs"><span>Components</span> / Form inputs</div>
+      <h1 class="page-head__title">Form inputs</h1>
+      <div class="red-band"></div>
+      <p class="page-head__lede">Inputs that feel quiet by default and confident when active. Red appears only on focus, errors, and the moment of action.</p>
+    </header>
+
+    <section class="section">
+      <div class="section__label"><span class="num">01</span><span>Text fields</span></div>
+      <div class="section__body">
+        <div class="grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-5);">
+          <div class="field">
+            <label class="field__label" for="name">Full name <span class="req">*</span></label>
+            <input class="input" id="name" type="text" placeholder="Margarete Helms" />
+            <div class="field__hint">As it should appear on the contract.</div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="email">Work email <span class="req">*</span></label>
+            <input class="input" id="email" type="email" value="margarete@kirsch.de" />
+          </div>
+          <div class="field">
+            <label class="field__label" for="company">Company</label>
+            <input class="input" id="company" type="text" placeholder="Optional" />
+          </div>
+          <div class="field">
+            <label class="field__label" for="role">Role</label>
+            <select class="select" id="role">
+              <option>Comms / HR Manager</option>
+              <option>Marketing / Brand Director</option>
+              <option>CEO / Founder</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="budget">Budget · indicative</label>
+            <div class="input-group">
+              <span class="input-group__addon">€</span>
+              <input class="input" id="budget" type="text" placeholder="15,000" />
+              <span class="input-group__addon">EUR</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="timecode">Timecode</label>
+            <input class="input" id="timecode" type="text" value="00:01:24:18" style="font-family: var(--font-mono); letter-spacing: 0.04em;" />
+            <div class="field__hint">HH:MM:SS:FF — frames optional.</div>
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label class="field__label" for="brief">Project brief</label>
+            <textarea class="textarea" id="brief" placeholder="What's the video for? Who's it for? What should they feel after watching?"></textarea>
+            <div class="field__hint">A few sentences is plenty — we'll follow up with a call.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">02</span><span>States</span></div>
+      <div class="section__body">
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-5);">
+          <div class="field">
+            <label class="field__label">Default</label>
+            <input class="input" placeholder="Type here…" />
+          </div>
+          <div class="field">
+            <label class="field__label">Hover · move pointer over</label>
+            <input class="input" placeholder="Hover me" />
+          </div>
+          <div class="field">
+            <label class="field__label">Focused</label>
+            <input class="input" value="threespheres.studio" autofocus />
+          </div>
+          <div class="field">
+            <label class="field__label">Disabled</label>
+            <input class="input" value="Locked field" disabled />
+          </div>
+          <div class="field">
+            <label class="field__label">Error</label>
+            <input class="input" aria-invalid="true" value="margarete@kirsch" />
+            <div class="field__error">Email needs a valid domain — e.g. @kirsch.de.</div>
+          </div>
+          <div class="field">
+            <label class="field__label">Success · filled and validated</label>
+            <div class="input-group" style="border-color: #2E7D32;">
+              <input class="input" value="margarete@kirsch.de" />
+              <span class="input-group__addon" style="color: #2E7D32;">✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">03</span><span>Choice</span></div>
+      <div class="section__body">
+
+        <div>
+          <div class="row-label">Checkboxes</div>
+          <div class="demo demo--clean demo--row" style="flex-direction: column; align-items: flex-start; min-height: auto;">
+            <label class="check">
+              <input type="checkbox" checked />
+              <span class="check__box"></span>
+              <span class="check__label"><strong>Video Editing</strong> · finishing your existing footage</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" checked />
+              <span class="check__box"></span>
+              <span class="check__label"><strong>Production Shoot</strong> · we film on location</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" />
+              <span class="check__box"></span>
+              <span class="check__label"><strong>Concept Development</strong> · script, treatment, storyboard</span>
+            </label>
+            <label class="check">
+              <input type="checkbox" disabled />
+              <span class="check__box"></span>
+              <span class="check__label" style="color: var(--fg-faint);">Animation · coming Q3 2026</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <div class="row-label">Radio · timeline</div>
+          <div class="demo demo--clean demo--row" style="flex-direction: column; align-items: flex-start; min-height: auto;">
+            <label class="radio">
+              <input type="radio" name="when" />
+              <span class="radio__dot"></span>
+              <span class="radio__label">This month — rush, +30%</span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="when" checked />
+              <span class="radio__dot"></span>
+              <span class="radio__label">Next 4–6 weeks — standard</span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="when" />
+              <span class="radio__dot"></span>
+              <span class="radio__label">Next quarter — flexible</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <div class="row-label">Switches</div>
+          <div class="demo demo--clean demo--row" style="flex-direction: column; align-items: flex-start; min-height: auto;">
+            <label class="switch">
+              <input type="checkbox" checked />
+              <span class="switch__track"></span>
+              <span class="switch__label">Send me the rate card after submission</span>
+            </label>
+            <label class="switch">
+              <input type="checkbox" />
+              <span class="switch__track"></span>
+              <span class="switch__label">Subscribe to the quarterly newsletter</span>
+            </label>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section__label"><span class="num">04</span><span>In context</span></div>
+      <div class="section__body">
+        <form class="form" onsubmit="return false;">
+          <div class="field field--full">
+            <label class="field__label">What can we help you with?</label>
+            <div class="control-row">
+              <label class="radio"><input type="radio" name="kind" checked /><span class="radio__dot"></span><span class="radio__label">Editing only</span></label>
+              <label class="radio"><input type="radio" name="kind" /><span class="radio__dot"></span><span class="radio__label">Production shoot</span></label>
+              <label class="radio"><input type="radio" name="kind" /><span class="radio__dot"></span><span class="radio__label">Full project</span></label>
+              <label class="radio"><input type="radio" name="kind" /><span class="radio__dot"></span><span class="radio__label">Not sure yet</span></label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="cf-name">Name <span class="req">*</span></label>
+            <input class="input" id="cf-name" />
+          </div>
+          <div class="field">
+            <label class="field__label" for="cf-email">Email <span class="req">*</span></label>
+            <input class="input" id="cf-email" type="email" />
+          </div>
+          <div class="field field--full">
+            <label class="field__label" for="cf-msg">Tell us about the project</label>
+            <textarea class="textarea" id="cf-msg" placeholder="What's the video for? Who's it for? What should they feel?"></textarea>
+          </div>
+          <div class="field field--full">
+            <label class="check">
+              <input type="checkbox" />
+              <span class="check__box"></span>
+              <span class="check__label">I have an existing brief or script to share.</span>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--ghost" type="button">Save draft</button>
+            <button class="btn btn--primary" type="submit">Send brief
+              <svg viewBox="0 0 16 16" fill="none" width="16" height="16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div class="colophon">
+      <span><a href="buttons.html">← Buttons</a></span>
+      <span>Components · Form inputs</span>
+      <span><a href="navigation.html">Navigation →</a></span>
+    </div>
+  </main>
+</div>
+<script src="assets/include.js"></script>
+<script src="assets/chrome.js"></script>
+</body>
+</html>
